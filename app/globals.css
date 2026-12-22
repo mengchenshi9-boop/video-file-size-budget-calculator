@@ -114,6 +114,8 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--text) 5
 .bb-empty { color: var(--text-muted); margin: 0; align-self: center; }
 .bb-error-box { padding: 16px; border-radius: var(--radius-control); background: #fdecee; color: #8c1a23; }
 .bb-error-box p { margin: 0 0 6px; }
+.bb-error-message { display: block; }
+.bb-error-message .bb-error-text { display: block; margin-top: 6px; font-weight: 500; }
 @keyframes bb-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .ss-primary { background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius-control); min-height: 48px; padding: 0 24px; font-weight: 600; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: background-color 150ms ease, transform 100ms ease; }

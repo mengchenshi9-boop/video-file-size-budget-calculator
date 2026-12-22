@@ -29,14 +29,15 @@ function parse(value: string): number | null {
 export function computeBudget(input: { limitKbits: number; seconds: number; audioKbps: number; spare: number; unitIsMiB: boolean }) {
   const { limitKbits, seconds, audioKbps, spare } = input;
   const audioKbits = audioKbps * seconds;
-  const usable = (limitKbits - audioKbits) * (1 - spare);
+  const usable = limitKbits * (1 - spare) - audioKbits;
   if (!(limitKbits > 0) || !(seconds > 0)) return null;
   if (usable <= 0) return { error: true as const, audioKbits, limitKbits };
   // floored, never rounded up: a rounded figure could exceed the limit
   const videoKbps = Math.floor(usable / seconds);
-  const sizeKbits = audioKbits + usable;
-  const bytes = sizeKbits * 1000 / 8;
-  return { error: false as const, videoKbps, audioKbits, videoKbits: usable, spareKbits: limitKbits - audioKbits - usable, limitKbits, bytes, unitIsMiB: input.unitIsMiB };
+  const videoKbits = videoKbps * seconds;
+  // estimate counts the floored video track and the audio track
+  const bytes = (videoKbps + audioKbps) * seconds * 1000 / 8;
+  return { error: false as const, videoKbps, audioKbits, videoKbits, spareKbits: limitKbits - audioKbits - videoKbits, limitKbits, bytes, unitIsMiB: input.unitIsMiB };
 }
 
 function formatDuration(totalSeconds: number, t: UiStrings): string {
@@ -78,10 +79,10 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
   }, [limitKbits, seconds, audioN, spare, miB]);
 
   const state: "idle" | "result" | "error" = !result ? "idle" : result.error ? "error" : "result";
-  const lastGood = useRefResult(result);
-  const shown = !result ? lastGood : result.error ? null : result;
+  // No stale result: an invalid or empty input shows no number (owner: duration <= 0 → validation state).
+  const shown = result && !result.error ? result : null;
 
-  const kbpsText = shown ? formatNumber(Math.round(shown.videoKbps), language) : "";
+  const kbpsText = shown ? formatNumber(shown.videoKbps, language) : "";
   const sizeText = shown ? (shown.unitIsMiB ? `${formatNumber(shown.bytes / 1048576, language, { maximumFractionDigits: 0 })} MiB` : `${formatNumber(shown.bytes / 1e6, language, { maximumFractionDigits: 1 })} MB`) : "";
   const durationText = seconds !== null && seconds > 0 ? formatDuration(seconds, t) : "";
 
@@ -220,8 +221,11 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
           ) : result && result.error ? (
             <div className="bb-error-box" data-error="audio_fills_limit">
               <p className="bb-result-title">{t.errorTitle}</p>
-              <p className="bb-number" data-tool-output="video-kbps" data-output="video-kbps">0</p>
-              <p>{formatMessage(t.errorBody, { limit: custom ? `${limitText || "0"} ${miB ? "MiB" : "MB"}` : presets[presetIndex].split("·").pop()!.trim(), duration: durationText })}</p>
+              {/* One machine-readable error: its value is the video bitrate left (0), its text says why. */}
+              <data className="bb-error-message" role="alert" data-tool-error data-output="video-kbps" value="0">
+                <span className="bb-number">{kbpsText || "0"} <span className="bb-unit">{t.kbps}</span></span>
+                <span className="bb-error-text">{formatMessage(t.errorBody, { limit: custom ? `${limitText || "0"} ${miB ? "MiB" : "MB"}` : presets[presetIndex].split("·").pop()!.trim(), duration: durationText })}</span>
+              </data>
             </div>
           ) : (
             <p className="bb-empty">{t.emptyBody}</p>
@@ -232,9 +236,3 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
   );
 }
 
-import { useRef } from "react";
-function useRefResult(result: ReturnType<typeof computeBudget>) {
-  const ref = useRef<Extract<ReturnType<typeof computeBudget>, { error: false }> | null>(null);
-  if (result && !result.error) ref.current = result;
-  return ref.current;
-}

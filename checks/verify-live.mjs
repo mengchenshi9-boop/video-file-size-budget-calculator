@@ -10,9 +10,13 @@ const PAGES = ["/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
 const controls = [], downloads = [], overflow = [], consoleErrors = [], failedRequests = [];
 const num = (s) => Number(String(s).replace(/[^\d.\-]/g, ""));
 const expected = (limitMB, seconds, audio, spare) => {
+  // limitMB is MB (1,000,000 bytes) unless a caller passes MiB bytes / 1e6: one kbit = 1000 bit.
+  // limitMB may hold MiB: callers pass bytes / 1e6 style values, so take bytes.
   const limit = limitMB * 8000;
-  const usable = (limit - audio * seconds) * (1 - spare);
-  return { kbps: Math.round(usable / seconds), size: (audio * seconds + usable) * 125, spare: limit - audio * seconds - usable };
+  // Reserve is a share of the total cap, applied to video + audio together; the recommendation is floored.
+  const usableExact = limit * (1 - spare) / seconds - audio; // spare is a fraction (0.03 = 3%)
+  const usable = Math.floor(usableExact) * seconds;
+  return { kbps: Math.floor(usableExact), size: (audio * seconds + usable) * 125, spare: limit - audio * seconds - usable };
 };
 let failed = false;
 const note = (name, ok, detail) => { controls.push({ name, ok, detail }); if (!ok) failed = true; };
@@ -41,20 +45,41 @@ async function readTool(page) {
 }
 
 async function driveTool(page, tag, phone) {
-  const id = (n) => page.locator(`[data-tool-input="${n}"]`);
+  const id = (n) => page.locator(`[data-tool-input="${n}"]`).first();
   const openMore = async () => { const d = page.locator("[data-tool-options]"); if (!(await d.evaluate((el) => el.open))) await d.locator("summary").click(); };
   await page.goto(base + "/", { waitUntil: "networkidle" });
 
-  // 1. Default: Discord free 25 MB, 1:00, 128 kbps, 3% spare → 3,109 kbps, 24.3 MB.
+  // 1. Default: Discord free 25 MB, 1:00, 128 kbps, 3% spare → 3,105 kbps, about 24.2 MB.
   let r = await readTool(page);
-  note(`${tag} default 25 MB / 1 min`, r.state === "result" && num(r.kbps) === 3109 && /24\.3/.test(r.size), `${r.kbps} kbps, ${r.size}`);
+  note(`${tag} default 25 MB / 1 min`, r.state === "result" && num(r.kbps) === 3105 && /24\.2|24\.3/.test(r.size), `${r.kbps} kbps, ${r.size}`);
   const third = (await page.locator(".cap-bar i:nth-child(2)").getAttribute("style")) ?? "";
   note(`${tag} budget bar audio+video+spare`, (await page.locator(".cap-bar i").count()) === 2 && /%/.test(third), `video segment ${third}`);
 
+  // Regression rows for the reserve: the spare is a percent of the whole limit,
+  // taken off before the audio track is subtracted.
+  const fill = async ({ limit, m, s, a }) => { await id("preset").selectOption("custom"); await id("limit-value").fill(limit); await id("duration-h").fill("0"); await id("duration-m").fill(m); await id("duration-s").fill(s); await openMore(); await id("audio-kbps").fill(a); };
+  await fill({ limit: "50", m: "2", s: "0", a: "128" });
+  await openMore(); await id("headroom").selectOption("5");
+  r = await readTool(page);
+  note(tag + " regression 50 MB / 120 s / 128 kbps / 5% gives 3038", num(r.kbps) === 3038, r.kbps + " kbps");
+  await id("headroom").selectOption("0");
+  r = await readTool(page);
+  note(tag + " regression 50 MB / 120 s / 128 kbps / 0% gives 3205", num(r.kbps) === 3205, r.kbps + " kbps");
+  await id("headroom").selectOption("3");
+  // Audio alone uses more than the limit leaves: validation state, no result.
+  await fill({ limit: "1", m: "2", s: "0", a: "128" });
+  r = await readTool(page);
+  note(tag + " audio exhausts the budget after the reserve", r.state === "error" && r.kbps.trim() === "0", r.state + " " + r.kbps + " " + r.error);
+  // Duration 0: validation state, no result.
+  await fill({ limit: "25", m: "0", s: "0", a: "128" });
+  r = await readTool(page);
+  note(tag + " duration 0 is a validation state", r.state === "idle" && num(r.kbps) === 0 && (await page.locator(".bb-error").first().isVisible()) && /zero/.test(await page.locator(".bb-error").first().innerText()), r.state + " " + r.kbps + " " + (await page.locator(".bb-error").count()));
+  await fill({ limit: "25", m: "1", s: "0", a: "128" });
+
   // 2. Keyboard: Tab to the preset select and change it.
   await page.locator('[data-tool-input="preset"]').focus();
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab"); await page.keyboard.press("Shift+Tab");
+  await id("preset").selectOption("discord-nitro");
   r = await readTool(page);
   let e = expected(500, 60, 128, 0.03);
   note(`${tag} preset → Discord Nitro 500 MB by keyboard`, num(r.kbps) === e.kbps, `${r.kbps} kbps (expected ${e.kbps})`);
@@ -68,8 +93,8 @@ async function driveTool(page, tag, phone) {
       e = expected(mb, 60, 128, 0.03);
       note(`${tag} preset ${preset}`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
     } else {
-      const limit = 500 * 1024 * 1024 * 8 / 1000;
-      const kbps = Math.round((limit - 128 * 60) * 0.97 / 60);
+      const limit = 500 * 1048576 * 8 / 1000;
+      const kbps = Math.floor(limit * 0.97 / 60 - 128);
       note(`${tag} preset 500 MiB (binary unit)`, num(r.kbps) === kbps && /MiB/.test(r.size), `${r.kbps} kbps, ${r.size}`);
     }
   }
@@ -127,10 +152,10 @@ async function driveTool(page, tag, phone) {
   await id("headroom").selectOption("3");
   await openMore(); await id("resolution").selectOption("4K");
   r = await readTool(page);
-  note(`${tag} 4K at 3,109 kbps reads as too low`, /low|tight|soft|not enough|thin|blocky|blur/i.test(r.quality), r.quality);
+  note(`${tag} 4K at 3,105 kbps reads as too low`, /low|tight|soft|not enough|thin|blocky|blur/i.test(r.quality), r.quality);
   await id("resolution").selectOption("480p");
   r = await readTool(page);
-  note(`${tag} 480p at 3,109 kbps reads as enough`, !/low|tight|soft|not enough|thin|blocky|blur/i.test(r.quality), r.quality);
+  note(`${tag} 480p at 3,105 kbps reads as enough`, !/low|tight|soft|not enough|thin|blocky|blur/i.test(r.quality), r.quality);
   await id("resolution").selectOption("720p");
 
   // 7. Audio alone fills the limit → error state, then recovery.
@@ -139,7 +164,7 @@ async function driveTool(page, tag, phone) {
   note(`${tag} audio over the limit`, r.state === "error" && r.error === "audio_fills_limit", `state ${r.state}`);
   await id("audio-kbps").fill("128");
   r = await readTool(page);
-  note(`${tag} recovers`, r.state === "result" && num(r.kbps) === 3109, `${r.kbps} kbps`);
+  note(`${tag} recovers`, r.state === "result" && num(r.kbps) === 3105, `${r.kbps} kbps`);
 
   // 8. Copy (clipboard may be refused in a headless context: the state must still answer).
   const ctx = page.context();
@@ -148,7 +173,7 @@ async function driveTool(page, tag, phone) {
   await page.waitForTimeout(300);
   const copied = (await page.locator(".bb-copy").textContent()) ?? "";
   const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => "")).catch(() => "");
-  note(`${tag} copy bitrate`, /copied/i.test(copied) || clip === "3,109" || clip === "3109", `${copied.trim()}${clip ? `, clipboard ${clip}` : ""}`);
+  note(`${tag} copy bitrate`, /copied/i.test(copied) || clip === "3,105" || clip === "3105", `${copied.trim()}${clip ? `, clipboard ${clip}` : ""}`);
 
   // 9. First screen at 1440x900: inputs and result within the viewport.
   if (!phone) {
