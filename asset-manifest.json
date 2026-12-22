@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/ex-25mb-60s.svg",
+    "/images/entities/ex-8mb-30s.svg",
+    "/images/entities/ex-100mb-5m.svg",
+    "/images/entities/ex-500mib-10m.svg",
+    "/images/entities/cookie-clarity.svg"
+  ],
+  "missing": []
+}

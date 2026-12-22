@@ -1,0 +1,86 @@
+{
+  "title": "Video File Size Budget Calculator: Cookie Policy",
+  "description": "Which cookies Video File Size Budget Calculator uses, what each one is for, and how the video bitrate calculator itself works without storing your files.",
+  "h1": "Cookie Policy",
+  "heroText": "This page lists every cookie Video File Size Budget Calculator uses and what each one does. The calculator itself needs none: it works out a video bitrate from numbers you type and does not require a video file.",
+  "ctas": [
+    {
+      "label": "Work out a bitrate",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies we use",
+      "body": "Only the cookies below are used. None of them is needed to get a result from the calculator.",
+      "table": {
+        "caption": "Cookies set by this site",
+        "columns": [
+          "Cookie",
+          "Purpose",
+          "Typical lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Clarity analytics",
+              "Microsoft Clarity records anonymous sessions and heatmaps so we can see where a page is confusing. No typing in the calculator is captured.",
+              "Up to about a year"
+            ],
+            "status": "working",
+            "recordKey": "cookie-clarity",
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://learn.microsoft.com/en-us/clarity/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "what-the-calculator-stores",
+      "title": "What the calculator stores",
+      "body": "When you enter a duration and a target size in MB, the maths runs in your browser. The numbers you type are not saved by the site, and no cookie holds them. A worked example of the inputs and the result is in [the bitrate example](/#example).",
+      "items": [
+        {
+          "title": "No files",
+          "body": "The calculator takes figures, not video, so there is no upload to associate with you or your browser."
+        },
+        {
+          "title": "No ad cookies",
+          "body": "The site shows no advertising and sets no advertising or cross-site tracking cookies."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You control cookies in your browser settings, where you can block or delete any of them.",
+      "items": [
+        {
+          "title": "Blocking analytics",
+          "body": "If you block the Clarity cookie the site works exactly the same; you simply stop being counted in the recordings."
+        },
+        {
+          "title": "Blocking all cookies",
+          "body": "The calculator continues to work with cookies switched off, as it does not read any."
+        },
+        {
+          "title": "More detail",
+          "body": "How the site handles data in general is in the [privacy policy](/privacy/), and the rules for using the site are in the [terms of use](/terms/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the calculator set a cookie to remember my last bitrate?",
+      "answer": "No. Each visit starts empty. If you want to keep a video bitrate you worked out, note the inputs and the result down yourself."
+    },
+    {
+      "question": "Are cookies used to measure quality figures like bits per pixel?",
+      "answer": "No. Every figure, including bits per pixel and average bitrate, is computed fresh in your browser from what you type. No cookie stores or sends it."
+    }
+  ]
+}

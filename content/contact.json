@@ -1,0 +1,51 @@
+{
+  "title": "Video File Size Budget Calculator: Contact",
+  "description": "Report a wrong platform upload limit or a surprising result from this free video bitrate calculator, and read what to include in your message.",
+  "h1": "Contact",
+  "heroText": "Write through the form on this page. Messages reach the person who runs Video File Size Budget Calculator, who reads every one and answers the ones that need an answer.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these. The more you include, the sooner it can be acted on.",
+      "items": [
+        {
+          "title": "A platform limit that is wrong",
+          "body": "Name the platform and plan (for example Discord Nitro), the limit you see in the app today, and the limit the calculator shows."
+        },
+        {
+          "title": "A result that missed the mark",
+          "body": "Give the limit, duration, audio bitrate and spare share you entered, the bitrate you got, and the file size your export produced."
+        },
+        {
+          "title": "Something missing",
+          "body": "Say what you tried to do and what you expected instead. A screenshot of your export settings helps."
+        },
+        {
+          "title": "A privacy request",
+          "body": "See the [privacy policy](/privacy/) for what is and is not stored, then write here if you want something removed or have a question about it."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "This is a small, independent calculator, and some requests belong elsewhere.",
+      "items": [
+        {
+          "title": "Your account with a platform",
+          "body": "Upload limits, Nitro billing and stuck uploads are handled by that platform's own support. The [terms of use](/terms/) cover what this site is responsible for."
+        },
+        {
+          "title": "Compressing or fixing a video",
+          "body": "Nothing is uploaded here, so no file can be converted, trimmed or repaired for you."
+        },
+        {
+          "title": "Live stream settings",
+          "body": "Questions about streaming bitrate and upload speed are outside what the calculator does."
+        }
+      ]
+    }
+  ]
+}

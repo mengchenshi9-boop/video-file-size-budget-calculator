@@ -1,0 +1,116 @@
+{
+  "title": "Video File Size Budget Calculator: Terms of Use",
+  "description": "The terms for Video File Size Budget Calculator: what the bitrate estimates are, how you may use the site, and what it is not responsible for.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of Video File Size Budget Calculator, a free calculator that works out a video bitrate from a size cap. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Work out a bitrate",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "What this site is",
+      "body": "Video File Size Budget Calculator is an independent site run by its owner. It gives you a number to aim for when a clip has to fit under a size cap.",
+      "items": [
+        {
+          "title": "What you type in",
+          "body": "A duration, a target size in MB or MiB, an audio bitrate and the share of the cap you want to leave free."
+        },
+        {
+          "title": "What you get back",
+          "body": "The average bitrate the video stream can use, and a bits per pixel figure that shows whether that bitrate is generous or thin for the picture."
+        },
+        {
+          "title": "What it is not",
+          "body": "It is a calculator, not an encoder. It reads the numbers you type and does not compress, store or send a video anywhere."
+        }
+      ]
+    },
+    {
+      "id": "estimates-not-guarantees",
+      "title": "Estimates, not guarantees",
+      "body": "The result is a budget, not a promise of the final file size. Check the reasoning behind it in [how the bitrate formula works](/#how-it-works).",
+      "items": [
+        {
+          "title": "Container overhead",
+          "body": "The space a file's container adds around the video and audio streams varies by format, which is why you can hold part of the cap back for it."
+        },
+        {
+          "title": "Codec",
+          "body": "A video encoded in HEVC usually needs fewer bits than the same picture in H.264 to look equal, so a budget set for one does not transfer exactly to the other."
+        },
+        {
+          "title": "Content and frame rate",
+          "body": "Fast motion and a high frame rate need more bits to look clean than a slow, static shot at the same resolution."
+        },
+        {
+          "title": "The encoder's final file",
+          "body": "The file your software produces can land above or below the budget. Always check its size before you upload it."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "The site is free to use for personal and commercial projects alike. A few things are not allowed.",
+      "items": [
+        {
+          "title": "Lawful purposes only",
+          "body": "Do not use the site as part of anything illegal or that infringes someone else's rights in the video you are encoding."
+        },
+        {
+          "title": "No automated hammering",
+          "body": "Do not send automated requests at the site at a volume that burdens it or tries to disrupt it."
+        },
+        {
+          "title": "No misleading reuse",
+          "body": "If you quote a result from the calculator, keep its inputs with it so the number is not passed off as a guarantee."
+        }
+      ]
+    },
+    {
+      "id": "platforms-and-trademarks",
+      "title": "Platforms and trademarks",
+      "body": "The site helps you hit size limits set by services such as Discord. It is independent and not affiliated with, sponsored by or endorsed by any of them.",
+      "items": [
+        {
+          "title": "Their limits can change",
+          "body": "A cap quoted by a platform is theirs to change at any time. Confirm the current limit on the platform's own pages before you encode."
+        },
+        {
+          "title": "Their rules apply",
+          "body": "What you upload is governed by the terms of the service you upload to, not by this site."
+        }
+      ]
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "The site is provided as is, without warranties of any kind, and the owner is not liable for losses arising from its use to the fullest extent the law allows. These terms may be updated from time to time, and the version online always applies.",
+      "items": [
+        {
+          "title": "Changes to the terms",
+          "body": "When the terms change, the updated version replaces this page."
+        },
+        {
+          "title": "Questions and data",
+          "body": "Ask about anything here through the [contact page](/contact/). How the site handles data is in the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a result from the calculator in a paid project?",
+      "answer": "Yes. The site is free for commercial work too. Keep in mind the figure is a budget to encode at, so test the final file's size yourself before you deliver or upload it."
+    },
+    {
+      "question": "Do I need an account to accept these terms?",
+      "answer": "No. The site has no accounts. Simply using the calculator means you accept these terms, and you can stop using it at any time."
+    }
+  ]
+}
