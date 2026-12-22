@@ -22,12 +22,15 @@ export function DocumentPage({ route, content, config, kind }: NativeRouteProps 
       <main id={`main document-${kind}`} className={`inner-page document-page`}>
         <Section id={kind} title={content.h1} lead={content.heroText} level={1}>
           {first ? (
-            <Section id={first.id} title={first.title} band className="document-summary">{sectionBody(first).body}</Section>
+            <Section id={first.id} title={first.title} band className="document-summary">
+              {sectionBody(first).body}
+              {sectionBody(first).items.length ? <ul className="document-list">{sectionBody(first).items.map((item, i) => <li key={i}><strong>{item.title}</strong> {item.body}</li>)}</ul> : null}
+            </Section>
           ) : null}
         </Section>
         <nav className="document-index" aria-label={t.onThisPage}>
           <p>{t.onThisPage}</p>
-          <ol>{rest.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+          <ol>{sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
         </nav>
         {rest.map((section) => {
           const { body, items } = sectionBody(section);

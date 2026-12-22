@@ -1,19 +1,27 @@
+"use client";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
 import { Brand, Footer, Header } from "../Layout";
+
+import { usePathname } from "next/navigation";
 
 function navLink(href: string, label: string, current: string) {
   const active = href === "/" ? current === "/" : current === href || current.startsWith(`${href.replace(/\/$/, "")}/`);
   return <a key={href} href={href} aria-current={active ? "page" : undefined}>{label}</a>;
 }
 
-export function SiteHeader({ config, current, t }: { config: SiteConfig; current: string; t: UiStrings }) {
+export function NavLinks({ links }: { links: { href: string; label: string }[] }) {
+  const cur = usePathname() ?? "/";
+  return <>{links.map((item) => navLink(item.href, item.label, cur))}</>;
+}
+
+export function SiteHeader({ config, current, t }: { config: SiteConfig; current?: string; t: UiStrings }) {
   const nav = config.nav ?? [];
   const logo = config.brandLogo
     ? <img src={config.brandLogo} alt="" width={28} height={28} />
     : <span className="site-mark" aria-hidden="true"><i /><i /><i /></span>;
   return (
-    <Header menuLabel={t.menuLabel} brand={<Brand name={config.brandName} logo={logo} />} links={nav.map((item) => navLink(item.href, item.label, current))} />
+    <Header menuLabel={t.menuLabel} brand={<Brand name={config.brandName} logo={logo} />} links={<NavLinks links={nav} />} />
   );
 }
 

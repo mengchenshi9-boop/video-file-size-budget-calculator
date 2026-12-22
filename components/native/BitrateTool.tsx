@@ -159,7 +159,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
             </div>
             {seconds === null || seconds <= 0 ? <p className="bb-error">{t.invalidDuration}</p> : null}
           </fieldset>
-          <details className="bb-more" data-tool-output="options">
+          <details className="bb-more" data-tool-options>
             <summary>{t.moreOptions}</summary>
             <div className="bb-row">
               <div className="bb-field">

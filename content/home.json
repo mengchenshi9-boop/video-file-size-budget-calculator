@@ -14,11 +14,11 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three numbers go in and one number comes out: the most your video can spend per second and still fit.",
+      "body": "Three numbers go in and one number comes out: the most your video can spend per second and still fit your upload limit. The result updates as you type; there is no button to press.",
       "items": [
         {
           "title": "1. Set the target file size",
-          "body": "Choose a platform preset or type any upload limit, in MB or in MiB."
+          "body": "Pick a platform preset (Discord free 25 MB, Discord Nitro 500 MB, 500 MiB, an 8 MB clip of 30 seconds, or a case where the audio fills the cap) or type any limit in MB or MiB."
         },
         {
           "title": "2. Enter the duration",
@@ -26,15 +26,15 @@
         },
         {
           "title": "3. Check the audio bitrate",
-          "body": "It is filled in for you at 128 kbps; change it if your export uses another value."
+          "body": "It is filled in for you at 128 kbps under More options; change it if your export uses another value."
         },
         {
           "title": "4. Get the video bitrate",
-          "body": "The answer appears in kbps and Mbps, ready to copy."
+          "body": "The answer appears in kbps and Mbps, with the file it produces and a copy button."
         },
         {
           "title": "5. Read the quality hint",
-          "body": "If that bitrate is low for your resolution, the result says so."
+          "body": "Pick your resolution and, if that bitrate is low for it, the result says so."
         }
       ]
     },
@@ -45,7 +45,7 @@
       "items": [
         {
           "title": "Video bitrate in kbps",
-          "body": "(limit in kilobits − audio kbps × seconds) × (1 − headroom) ÷ seconds. The headroom leaves a small spare share, 3% by default."
+          "body": "(limit in kilobits − audio kbps × seconds) × (1 − spare share) ÷ seconds. The spare share can be 0, 3, 5 or 10% and is 3% by default."
         },
         {
           "title": "MB or MiB",
@@ -60,7 +60,7 @@
     {
       "id": "quality-check",
       "title": "Is that bitrate enough?",
-      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the answer is judged against your resolution, not on its own. The hint compares your result with a rough bits-per-pixel floor for that resolution.",
+      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the answer is judged against your resolution, not on its own. Set the resolution under More options and the result compares it with a rough bits-per-pixel floor.",
       "items": [
         {
           "title": "H.264 needs the most",
@@ -75,7 +75,7 @@
     {
       "id": "example",
       "title": "Worked examples",
-      "body": "Each row uses the formula above with the default 3% spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
+      "body": "Each row is what the calculator returns for those inputs with the default 3% spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
       "table": {
         "caption": "Upload limit, length and audio in; video bitrate out",
         "columns": [
@@ -157,7 +157,7 @@
     {
       "id": "faq",
       "title": "Common questions",
-      "body": "A few things the sections above leave open: the audio setting, exports that land over the estimate, and whether this covers live streams. Each answer is below."
+      "body": "A few things the sections above leave open: the audio setting, exports that land over the estimate, and whether this covers live streams."
     },
     {
       "id": "closing",
@@ -167,24 +167,24 @@
   ],
   "faq": [
     {
-      "question": "What audio bitrate should I enter?",
-      "answer": "Use whatever your export setting says. 128 kbps is a common choice for stereo AAC and is what the calculator fills in; 192 or 256 kbps suits music-heavy video. The audio bitrate comes off the top of your limit before the video gets its share."
+      "question": "What bitrate should I use for a 25 MB upload?",
+      "answer": "For a one-minute clip at 128 kbps audio, about 3,109 kbps of video with the default 3% spare share. A shorter clip can spend more per second: the number depends on length, so type both into the calculator."
     },
     {
-      "question": "Why did my export come out larger than the estimate?",
-      "answer": "Usually because the limit was in MiB while the export was read in MB, or the encoder overshot its average. Container overhead and subtitles add a little too. Leave the spare share on, or make it larger, and use two-pass encoding when your encoder offers it."
+      "question": "Why did my export come out larger than the result?",
+      "answer": "The result assumes a constant average bitrate. A single-pass variable-bitrate export can overshoot, and the container (metadata, audio padding) adds a little. Use the spare share setting or two-pass encoding to land safely under the limit."
     },
     {
-      "question": "Is this a live streaming bitrate calculator?",
-      "answer": "No. It sizes a finished file against an upload limit. Streaming bitrates are set from your connection's upload speed instead, which is a different calculation and one this site does not do."
+      "question": "Does this work for live streams?",
+      "answer": "No. It sizes a file of a known length against an upload limit. A stream has no fixed length; for live, set a bitrate your connection can hold instead."
     },
     {
-      "question": "Is this calculator made by Discord or any other platform?",
-      "answer": "No. Video File Size Budget Calculator is an independent site, not affiliated with Discord or any other platform it names. Platform limits change; if a preset is out of date, tell us through the [contact page](/contact/)."
+      "question": "Should audio be 128 or 192 kbps?",
+      "answer": "128 kbps is fine for speech and most music in AAC. Use 192 kbps for music-led video; every extra kbps of audio is taken out of the video budget, as the presets show."
     },
     {
-      "question": "What if the result is too low for my resolution?",
-      "answer": "Lower the resolution rather than export a blurry file: 1080p at a thin budget looks worse than a clean 720p. The quality hint tells you when that trade is worth making. How your inputs are handled is in the [privacy policy](/privacy/)."
+      "question": "What does the quality hint mean?",
+      "answer": "It compares your video bitrate with a rough floor for the resolution you picked. 'Low for 1080p' means the file will fit but may look soft; a shorter clip, a lower resolution or a higher limit gives the bitrate more room."
     }
   ],
   "schema": {
