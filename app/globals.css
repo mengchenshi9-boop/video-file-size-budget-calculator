@@ -150,10 +150,10 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
   .bb-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bb-copy { width: 100%; }
   .site-table thead { display: none; }
-  .site-table, .site-table tbody, .site-table tr, .site-table td { display: block; width: 100%; }
+  .site-table, .site-table tbody, .site-table tr, .site-table td, .site-table tbody th { display: block; width: 100%; }
   .site-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .site-table td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: 16px; }
-  .site-table td::before { content: attr(data-label); font-weight: 600; color: var(--text); }
+  .site-table td, .site-table tbody th { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: 16px; }
+  .site-table td::before, .site-table tbody th::before { content: attr(data-label); font-weight: 600; color: var(--text); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
@@ -195,7 +195,6 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 @media (max-width: 640px) {
   table.site-table { display: block; max-inline-size: 100%; overflow-x: auto; }
   table.site-table caption { display: block; inline-size: 100%; max-inline-size: 100%; text-wrap: wrap; white-space: normal; }
-  table.site-table thead, table.site-table tbody { display: table; inline-size: 100%; }
 }
 
 .site-table-title { font-weight: 600; margin: 0 0 12px; }
