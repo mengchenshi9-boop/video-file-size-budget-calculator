@@ -41,11 +41,11 @@
     {
       "id": "bitrate-formula",
       "title": "The bitrate formula",
-      "body": "File size is bitrate multiplied by time, so the video bitrate is what is left of the limit after the audio is taken out, divided by the seconds. A 10 Mbps video runs to 600 megabits in 60 seconds, about 75 MB. Bitrates are counted in bits and file sizes in bytes, with 8 bits to a byte.",
+      "body": "File size is bitrate multiplied by time. The spare share is a percent of the upload limit itself, kept free for encoder overshoot and taken from video and audio together, so the video bitrate is the limit less the spare and the audio, divided by the seconds. A 10 Mbps video runs to 600 megabits in 60 seconds, about 75 MB. Bitrates are counted in bits and file sizes in bytes, with 8 bits to a byte; 1 MB is 1,000,000 bytes and 1 MiB is 1,048,576 bytes. The result is an average bitrate estimate: the final file size is not promised, since a single-pass export and the container can add a little.",
       "items": [
         {
           "title": "Video bitrate in kbps",
-          "body": "(limit in kilobits − audio kbps × seconds) × (1 − spare share) ÷ seconds. The spare share can be 0, 3, 5 or 10% and is 3% by default."
+          "body": "limit in kilobits × (1 − spare share) ÷ seconds − audio kbps. The spare share is a percent of the upload limit kept free for encoder overshoot, applied to video and audio together; it can be 0, 3, 5 or 10% and is 3% by default. The figure is rounded down to a whole kbps so the video never spends more than the budget."
         },
         {
           "title": "MB or MiB",
@@ -91,8 +91,8 @@
               "25 MB",
               "1:00",
               "128 kbps",
-              "3,109 kbps",
-              "24.3 MB"
+              "3,105 kbps",
+              "24.2 MB"
             ],
             "status": "unconfirmed",
             "recordKey": "ex-25mb-60s",
@@ -107,7 +107,7 @@
               "8 MB",
               "0:30",
               "128 kbps",
-              "1,945 kbps",
+              "1,941 kbps",
               "7.8 MB"
             ],
             "status": "unconfirmed",
@@ -123,7 +123,7 @@
               "100 MB",
               "5:00",
               "160 kbps",
-              "2,431 kbps",
+              "2,426 kbps",
               "97 MB"
             ],
             "status": "unconfirmed",
@@ -139,8 +139,8 @@
               "500 MiB",
               "10:00",
               "192 kbps",
-              "6,594 kbps",
-              "486 MiB"
+              "6,588 kbps",
+              "485 MiB"
             ],
             "status": "unconfirmed",
             "recordKey": "ex-500mib-10m",
@@ -168,7 +168,7 @@
   "faq": [
     {
       "question": "What bitrate should I use for a 25 MB upload?",
-      "answer": "For a one-minute clip at 128 kbps audio, about 3,109 kbps of video with the default 3% spare share. A shorter clip can spend more per second: the number depends on length, so type both into the calculator."
+      "answer": "For a one-minute clip at 128 kbps audio, about 3,105 kbps of video with the default 3% spare share. A shorter clip can spend more per second: the number depends on length, so type both into the calculator."
     },
     {
       "question": "Why did my export come out larger than the result?",

@@ -601,7 +601,7 @@
       "summary": "Works out the average video bitrate that keeps a file under an upload limit",
       "operation": "formula",
       "params": {
-        "expression": "max(0, (limit_value * unit_bytes * 8 / 1000 - audio_kbps * (duration_h * 3600 + duration_m * 60 + duration_s)) * (1 - headroom / 100) / (duration_h * 3600 + duration_m * 60 + duration_s))",
+        "expression": "max(0, floor(limit_value * unit_bytes * 8 / 1000 * (1 - headroom / 100) / (duration_h * 3600 + duration_m * 60 + duration_s) - audio_kbps))",
         "precision": 0,
         "unit": "kbps"
       },
@@ -723,7 +723,7 @@
     {
       "id": "bitrate-budget-spec",
       "title": "Video bitrate calculator",
-      "jtbd": "From an upload limit (number plus MB or MiB), a duration in hours, minutes and seconds, an audio bitrate in kbps and a spare share, compute the average video bitrate in kbps as (limit kilobits − audio kbps × seconds) × (1 − spare share) ÷ s",
+      "jtbd": "From an upload limit (number plus MB or MiB), a duration in hours, minutes and seconds, an audio bitrate in kbps and a spare share, compute the average video bitrate in kbps as limit kilobits × (1 − spare share) ÷ s − audio kbps, rounded down, with the spare a percent of the total limit taken from video and audio together",
       "inputs": [
         {
           "id": "duration-h",
@@ -818,11 +818,11 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "3,109"
+              "value": "3,105"
             },
             {
               "kind": "contains",
-              "value": "3.11"
+              "value": "3.1"
             }
           ]
         },
@@ -840,7 +840,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "1,945"
+              "value": "1,941"
             }
           ]
         },
@@ -858,7 +858,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "6,594"
+              "value": "6,588"
             }
           ]
         },

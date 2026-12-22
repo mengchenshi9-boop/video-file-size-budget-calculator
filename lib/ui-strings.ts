@@ -47,7 +47,7 @@ const primary = {
   invalidDuration: "Enter a length above zero.",
   invalidAudio: "Enter an audio bitrate of zero or more.",
   invalidField: "Enter a number.",
-  budgetAria: "Budget: audio {audio}, video {video}, spare {spare} of {limit}",
+  budgetAria: "Budget: audio {audio}, video {video}, spare {spare} of the {limit} limit",
   capAudio: "Audio",
   capVideo: "Video",
   capSpare: "Spare",
