@@ -32,8 +32,8 @@
     },
     {
       "id": "worked-example",
-      "title": "Worked example: 8 Mbps, 10-minute 1080p export",
-      "body": "With a video bitrate of 8 Mbps, a duration of 10 minutes, the default 128 kbps audio bitrate and the default 3% spare share, the result is 627.9 MB, or 598.8 MiB. This sample was checked against the calculator engine and a hand calculation: (8,000 + 128) kbps × 600 seconds ÷ 8 = 609.6 MB, plus 3% spare share. The resolution of the export does not enter the sum; the bitrate you set is what decides the size."
+      "title": "Worked example: 4.5 Mbps, 3 min 20 s screen recording",
+      "body": "With a video bitrate of 4.5 Mbps, a duration of 3 minutes 20 seconds, a 160 kbps audio bitrate and a 5% spare share, the result is 122.3 MB, or 116.7 MiB. Hand calculation: (4,500 + 160) kbps × 200 seconds ÷ 8 = 116.5 MB, plus 5% spare share. The resolution of the export does not enter the sum; the bitrate you set is what decides the size."
     },
     {
       "id": "what-goes-into-the-size",
@@ -77,7 +77,7 @@
     },
     {
       "question": "How do I convert a bitrate to a file size?",
-      "answer": "A bitrate is a size per second, so converting one to a file size is a multiplication by the duration. An 8 Mbps export runs to 609.6 MB over 10 minutes before the spare share is added, as the worked example above shows. If you need the opposite — an average bitrate from an upload limit — use the [video bitrate calculator](/) on the home page."
+      "answer": "A bitrate is a size per second, so converting one to a file size is a multiplication by the duration. A 4.5 Mbps export with 160 kbps audio runs to 116.5 MB over 3 minutes 20 seconds before the spare share is added, as the worked example above shows. If you need the opposite — an average bitrate from an upload limit — use the [video bitrate calculator](/) on the home page."
     }
   ]
 }
