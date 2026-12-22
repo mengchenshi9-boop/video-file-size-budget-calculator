@@ -32,7 +32,8 @@ export function computeBudget(input: { limitKbits: number; seconds: number; audi
   const usable = (limitKbits - audioKbits) * (1 - spare);
   if (!(limitKbits > 0) || !(seconds > 0)) return null;
   if (usable <= 0) return { error: true as const, audioKbits, limitKbits };
-  const videoKbps = usable / seconds;
+  // floored, never rounded up: a rounded figure could exceed the limit
+  const videoKbps = Math.floor(usable / seconds);
   const sizeKbits = audioKbits + usable;
   const bytes = sizeKbits * 1000 / 8;
   return { error: false as const, videoKbps, audioKbits, videoKbits: usable, spareKbits: limitKbits - audioKbits - usable, limitKbits, bytes, unitIsMiB: input.unitIsMiB };
