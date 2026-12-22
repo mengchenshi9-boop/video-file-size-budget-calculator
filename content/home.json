@@ -1,0 +1,207 @@
+{
+  "title": "Video Bitrate Calculator: Free File Size Budget Calculator",
+  "description": "Free video bitrate calculator. Set an upload size limit and your video's length, and get the video bitrate that keeps the export under the limit.",
+  "h1": "Video bitrate calculator",
+  "heroText": "Enter an upload limit, your video's length and an audio bitrate, and this free video bitrate calculator gives you the average video bitrate to type into your export settings. It is free, needs no sign-up, and the sums run on your device, so nothing is uploaded. Platform limits are common values: confirm yours in the app.",
+  "ctas": [
+    {
+      "label": "Report a wrong platform limit",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three numbers go in and one number comes out: the most your video can spend per second and still fit.",
+      "items": [
+        {
+          "title": "1. Set the target file size",
+          "body": "Choose a platform preset or type any upload limit, in MB or in MiB."
+        },
+        {
+          "title": "2. Enter the duration",
+          "body": "Hours, minutes and seconds are read as one total length."
+        },
+        {
+          "title": "3. Check the audio bitrate",
+          "body": "It is filled in for you at 128 kbps; change it if your export uses another value."
+        },
+        {
+          "title": "4. Get the video bitrate",
+          "body": "The answer appears in kbps and Mbps, ready to copy."
+        },
+        {
+          "title": "5. Read the quality hint",
+          "body": "If that bitrate is low for your resolution, the result says so."
+        }
+      ]
+    },
+    {
+      "id": "bitrate-formula",
+      "title": "The bitrate formula",
+      "body": "File size is bitrate multiplied by time, so the video bitrate is what is left of the limit after the audio is taken out, divided by the seconds. A 10 Mbps video runs to 600 megabits in 60 seconds, about 75 MB. Bitrates are counted in bits and file sizes in bytes, with 8 bits to a byte.",
+      "items": [
+        {
+          "title": "Video bitrate in kbps",
+          "body": "(limit in kilobits − audio kbps × seconds) × (1 − headroom) ÷ seconds. The headroom leaves a small spare share, 3% by default."
+        },
+        {
+          "title": "MB or MiB",
+          "body": "A megabyte can mean 1,000,000 bytes or 1,048,576 bytes. NIST calls the second one a mebibyte (MiB), and many apps still write MB. [NIST: binary prefixes](https://physics.nist.gov/cuu/Units/binary.html), [Byte](https://en.wikipedia.org/wiki/Byte)."
+        },
+        {
+          "title": "Why a spare share",
+          "body": "Encoders overshoot an average a little. [Data-rate units](https://en.wikipedia.org/wiki/Data_rate_units) are exact, your export is not."
+        }
+      ]
+    },
+    {
+      "id": "quality-check",
+      "title": "Is that bitrate enough?",
+      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the answer is judged against your resolution, not on its own. The hint compares your result with a rough bits-per-pixel floor for that resolution.",
+      "items": [
+        {
+          "title": "H.264 needs the most",
+          "body": "At a given resolution, H.264 wants more bitrate than H.265 or AV1 for the same look. A budget that suits H.264 is generous for the newer codecs."
+        },
+        {
+          "title": "Two-pass hits the target",
+          "body": "A [variable-bitrate](https://en.wikipedia.org/wiki/Variable_bitrate) export in two-pass mode measures the video first, then spends the budget so the file lands near the target file size. A single pass can drift over."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Worked examples",
+      "body": "Each row uses the formula above with the default 3% spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
+      "table": {
+        "caption": "Upload limit, length and audio in; video bitrate out",
+        "columns": [
+          "Upload limit",
+          "Duration",
+          "Audio",
+          "Video bitrate",
+          "Resulting file"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "25 MB",
+              "1:00",
+              "128 kbps",
+              "3,109 kbps",
+              "24.3 MB"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "ex-25mb-60s",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+          },
+          {
+            "cells": [
+              "8 MB",
+              "0:30",
+              "128 kbps",
+              "1,945 kbps",
+              "7.8 MB"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "ex-8mb-30s",
+            "evidenceRefs": [
+              "ev_006"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://8mb.video/"
+          },
+          {
+            "cells": [
+              "100 MB",
+              "5:00",
+              "160 kbps",
+              "2,431 kbps",
+              "97 MB"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "ex-100mb-5m",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+          },
+          {
+            "cells": [
+              "500 MiB",
+              "10:00",
+              "192 kbps",
+              "6,594 kbps",
+              "486 MiB"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "ex-500mib-10m",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "A few things the sections above leave open: the audio setting, exports that land over the estimate, and whether this covers live streams. Each answer is below."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to fit your upload?",
+      "body": "Type your limit and length above and the number is there in a moment."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What audio bitrate should I enter?",
+      "answer": "Use whatever your export setting says. 128 kbps is a common choice for stereo AAC and is what the calculator fills in; 192 or 256 kbps suits music-heavy video. The audio bitrate comes off the top of your limit before the video gets its share."
+    },
+    {
+      "question": "Why did my export come out larger than the estimate?",
+      "answer": "Usually because the limit was in MiB while the export was read in MB, or the encoder overshot its average. Container overhead and subtitles add a little too. Leave the spare share on, or make it larger, and use two-pass encoding when your encoder offers it."
+    },
+    {
+      "question": "Is this a live streaming bitrate calculator?",
+      "answer": "No. It sizes a finished file against an upload limit. Streaming bitrates are set from your connection's upload speed instead, which is a different calculation and one this site does not do."
+    },
+    {
+      "question": "Is this calculator made by Discord or any other platform?",
+      "answer": "No. Video File Size Budget Calculator is an independent site, not affiliated with Discord or any other platform it names. Platform limits change; if a preset is out of date, tell us through the [contact page](/contact/)."
+    },
+    {
+      "question": "What if the result is too low for my resolution?",
+      "answer": "Lower the resolution rather than export a blurry file: 1080p at a thin budget looks worse than a clean 720p. The quality hint tells you when that trade is worth making. How your inputs are handled is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Video File Size Budget Calculator",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free video bitrate calculator that works backward from an upload size limit.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Video File Size Budget Calculator"
+    }
+  }
+}

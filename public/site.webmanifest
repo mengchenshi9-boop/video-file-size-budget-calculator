@@ -1,0 +1,16 @@
+{
+  "name": "Video File Size Budget Calculator",
+  "short_name": "Video File Size Budget C",
+  "description": "Free video bitrate calculator: pick a platform size limit, enter the duration, and get the video bitrate to export under the limit.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f4f6",
+  "theme_color": "#f2f4f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

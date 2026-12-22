@@ -1,0 +1,1019 @@
+{
+  "title": "Video File Size Budget Calculator",
+  "description": "Free video bitrate calculator: pick a platform size limit, enter the duration, and get the video bitrate to export under the limit.",
+  "brandName": "Video File Size Budget Calculator",
+  "domain": "video-file-size-budget-calculator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Video Bitrate Calculator: Free File Size Budget Calculator",
+    "description": "Free video bitrate calculator. Set an upload size limit and your video's length, and get the video bitrate that keeps the export under the limit.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Video Bitrate Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "a35c228f6ed9cfbbea5b383607275d9529cb56bc2137b95feead1e3f70596515",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:ba8ff795c28b6d18a605c2ff27cb7e4789d1fc68654be7c93183c15b551bd407",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-22"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Video File Size Budget Calculator: Contact",
+    "description": "Report a wrong platform upload limit or a surprising result from this free video bitrate calculator, and read what to include in your message.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "96abaf459a2d593e6c6459a572762a69c97ab537a19a994b672ef6a65f16f7d1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bd9db4c7e670f253521cc96a02e7cf804927512d8eef0484a76c9989ecfe31f5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-22"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Video File Size Budget Calculator: Privacy Policy",
+    "description": "What this free video bitrate calculator collects: your numbers stay in your browser, there is no account, and only anonymous counts are kept.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3da7a8e328e7b0c1e7b8f14cc06b8bc1fbb7025a8275a858cec93f8cc0c4e1e0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a1a5c8f385780e6a4acf48d3c2550b7ccc576a68b45a3205506fd17227c88055",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-22"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Video File Size Budget Calculator: Terms of Use",
+    "description": "The terms for Video File Size Budget Calculator: what the bitrate estimates are, how you may use the site, and what it is not responsible for.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e16bf75ec108ca155bfa62bb653bf94c6e83bbb51141ab0a417e3b46f54b86cc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8d30575ba169567e51151d03088d8818820bf07fb990daf50c986417eb20cc08",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-22"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Video File Size Budget Calculator: Cookie Policy",
+    "description": "Which cookies Video File Size Budget Calculator uses, what each one is for, and how the video bitrate calculator itself works without storing your files.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Video File Size Budget Calculator: Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b3320b1060a3f0490ea1269d1daa28fcd3003ae7b38352fef4e627f021cbc2f3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:85a16836c5f2133b9eb274b28358a2d800bf7824535ec9c44e20c830a20dde7e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-22"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f2f4f6",
+  "surface": "#ffffff",
+  "text": "#1a1d21",
+  "accent": "#b8232f",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#f2f4f6",
+    "surface": "#ffffff",
+    "text": "#1a1d21",
+    "accent": "#b8232f",
+    "secondary": "#4a5a6a",
+    "gradient": {
+      "angle": 180,
+      "from": "#ebdbde",
+      "to": "#e1b5ba"
+    },
+    "font": "'Public Sans',system-ui,sans-serif",
+    "headingFont": "'Schibsted Grotesk','Public Sans',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "faq": "",
+    "cards": "",
+    "footer": ""
+  },
+  "aestheticDirection": "over-limit red: the rejected-upload red turned into the visi",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.02em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.5,
+      "distance": 0.3,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "25 MB is a budget. Here is your share.",
+    "lede": "Type your upload limit and clip length and get the video bitrate to export at."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line on the red field; the lede is held an",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "budget bench: one white card, inputs left, the cap bar and t",
+        "label": "Video bitrate calculator",
+        "capability": "bitrate-budget"
+      },
+      {
+        "type": "steps",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "plain note blocks, no icon tiles",
+                "source": "bitrate-formula"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "plain note blocks, no icon tiles",
+                "source": "quality-check"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "four cap bars drawn in code, one per table row",
+                "source": "example"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "table",
+                "source": "example",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line on the red field, no lede",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "label": "Send a message"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line on the red field, no lede",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-processed"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-and-counts"
+        },
+        {
+          "type": "prose",
+          "source": "messages-and-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line on the red field, no lede",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-site-is"
+        },
+        {
+          "type": "prose",
+          "source": "estimates-not-guarantees"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "platforms-and-trademarks"
+        },
+        {
+          "type": "prose",
+          "source": "liability-and-changes"
+        },
+        {
+          "type": "actions",
+          "source": "closing",
+          "label": "Work out a bitrate"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line on the red field, no lede",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-we-use"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-calculator-stores"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line on the red field; the lede is held an",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "budget bench: one white card, inputs left, the cap bar and t",
+          "label": "Video bitrate calculator",
+          "capability": "bitrate-budget"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "plain note blocks, no icon tiles",
+                  "source": "bitrate-formula"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "plain note blocks, no icon tiles",
+                  "source": "quality-check"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "four cap bars drawn in code, one per table row",
+                  "source": "example"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "example",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "bitrate-budget",
+    "title": "Video bitrate calculator",
+    "summary": "Works out the average video bitrate that keeps a file under an upload limit",
+    "operation": "formula",
+    "params": {
+      "expression": "max(0, (limit_value * unit_bytes * 8 / 1000 - audio_kbps * (duration_h * 3600 + duration_m * 60 + duration_s)) * (1 - headroom / 100) / (duration_h * 3600 + duration_m * 60 + duration_s))",
+      "precision": 0,
+      "unit": "kbps"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs on your device; nothing is uploaded.",
+    "inputs": [
+      {
+        "id": "limit_value",
+        "kind": "number",
+        "label": "Upload limit",
+        "placeholder": "25",
+        "required": true
+      },
+      {
+        "id": "unit_bytes",
+        "kind": "select",
+        "label": "Unit",
+        "required": true,
+        "options": [
+          {
+            "value": "1000000",
+            "label": "MB"
+          },
+          {
+            "value": "1048576",
+            "label": "MiB"
+          }
+        ]
+      },
+      {
+        "id": "duration_h",
+        "kind": "number",
+        "label": "Hours",
+        "placeholder": "0"
+      },
+      {
+        "id": "duration_m",
+        "kind": "number",
+        "label": "Minutes",
+        "placeholder": "1",
+        "required": true
+      },
+      {
+        "id": "duration_s",
+        "kind": "number",
+        "label": "Seconds",
+        "placeholder": "0"
+      },
+      {
+        "id": "audio_kbps",
+        "kind": "number",
+        "label": "Audio bitrate (kbps)",
+        "placeholder": "128",
+        "required": true
+      },
+      {
+        "id": "headroom",
+        "kind": "select",
+        "label": "Spare share",
+        "required": true,
+        "options": [
+          {
+            "value": "0",
+            "label": "0%"
+          },
+          {
+            "value": "3",
+            "label": "3%"
+          },
+          {
+            "value": "5",
+            "label": "5%"
+          },
+          {
+            "value": "10",
+            "label": "10%"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "value",
+        "label": "Video bitrate"
+      }
+    ],
+    "states": {
+      "idle": "The limit is prefilled; with no duration the result reads a dash and Enter a dur",
+      "working": "None: the sum is instant, no spinner",
+      "success": "kbps and Mbps figures with the cap bar and the quality hint; Copy bitrate become",
+      "error": "Audio alone fills the cap: 0 kbps and one sentence saying why",
+      "empty": "Not reachable: defaults are prefilled on arrival"
+    },
+    "validation": [
+      {
+        "id": "needs-duration",
+        "rule": "total seconds 0",
+        "message": "Enter a duration"
+      },
+      {
+        "id": "audio-too-big",
+        "rule": "audio kbps × seconds ≥ limit kilobits",
+        "message": "Audio already fills the limit. Lower the audio bitrate or shorten the video."
+      }
+    ],
+    "limits": {
+      "notes": "No upload, no account, no cap on uses."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export",
+      "preset-select"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "bitrate-budget-spec",
+    "title": "Video bitrate calculator",
+    "jtbd": "From an upload limit (number plus MB or MiB), a duration in hours, minutes and seconds, an audio bitrate in kbps and a spare share, compute the average video bitrate in kbps as (limit kilobits − audio kbps × seconds) × (1 − spare share) ÷ s",
+    "inputs": [
+      {
+        "id": "duration-h",
+        "kind": "number",
+        "label": "Hours",
+        "placeholder": "0"
+      },
+      {
+        "id": "duration-m",
+        "kind": "number",
+        "label": "Minutes",
+        "placeholder": "1",
+        "required": true
+      },
+      {
+        "id": "duration-s",
+        "kind": "number",
+        "label": "Seconds",
+        "placeholder": "0"
+      },
+      {
+        "id": "audio-kbps",
+        "kind": "number",
+        "label": "Audio bitrate (kbps)",
+        "placeholder": "128",
+        "required": true
+      },
+      {
+        "id": "headroom",
+        "kind": "select",
+        "label": "Spare share",
+        "required": true,
+        "options": [
+          {
+            "value": "0",
+            "label": "0%"
+          },
+          {
+            "value": "3",
+            "label": "3%"
+          },
+          {
+            "value": "5",
+            "label": "5%"
+          },
+          {
+            "value": "10",
+            "label": "10%"
+          }
+        ]
+      },
+      {
+        "id": "limit-value",
+        "kind": "number",
+        "label": "Upload limit",
+        "placeholder": "25",
+        "required": true
+      },
+      {
+        "id": "unit-bytes",
+        "kind": "select",
+        "label": "Unit",
+        "required": true,
+        "options": [
+          {
+            "value": "1000000",
+            "label": "MB"
+          },
+          {
+            "value": "1048576",
+            "label": "MiB"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Video bitrate",
+      "description": "kbps figure, the same figure in Mbps, a bar showing audio, video and spare share of the cap, and a quality hint"
+    },
+    "acceptance": [
+      {
+        "id": "discord-25mb",
+        "given": {
+          "audio-kbps": "128",
+          "duration-h": "0",
+          "duration-m": "1",
+          "duration-s": "0",
+          "headroom": "3",
+          "limit-value": "25",
+          "unit-bytes": "1000000"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "3,109"
+          },
+          {
+            "kind": "contains",
+            "value": "3.11"
+          }
+        ]
+      },
+      {
+        "id": "8mb-30s",
+        "given": {
+          "audio-kbps": "128",
+          "duration-h": "0",
+          "duration-m": "0",
+          "duration-s": "30",
+          "headroom": "3",
+          "limit-value": "8",
+          "unit-bytes": "1000000"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1,945"
+          }
+        ]
+      },
+      {
+        "id": "500mib",
+        "given": {
+          "audio-kbps": "192",
+          "duration-h": "0",
+          "duration-m": "10",
+          "duration-s": "0",
+          "headroom": "3",
+          "limit-value": "500",
+          "unit-bytes": "1048576"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "6,594"
+          }
+        ]
+      },
+      {
+        "id": "audio-fills-cap",
+        "given": {
+          "audio-kbps": "320",
+          "duration-h": "0",
+          "duration-m": "10",
+          "duration-s": "0",
+          "headroom": "3",
+          "limit-value": "8",
+          "unit-bytes": "1000000"
+        },
+        "expect": [
+          {
+            "kind": "equals",
+            "value": "0"
+          },
+          {
+            "kind": "contains",
+            "value": "audio"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Your numbers stay in your browser and are not sent anywhere."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "1d626954023c96d18292e89c966c0b29b0e0c1e16ab9ff38e1b7a375c53ce93b",
+  "assetPlan": [
+  {
+    "path": "/images/entities/ex-25mb-60s.svg",
+    "subject": "25 MB",
+    "purpose": "",
+    "alt": "25 MB",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-25mb-60s",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-8mb-30s.svg",
+    "subject": "8 MB",
+    "purpose": "",
+    "alt": "8 MB",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-8mb-30s",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-100mb-5m.svg",
+    "subject": "100 MB",
+    "purpose": "",
+    "alt": "100 MB",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-100mb-5m",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ex-500mib-10m.svg",
+    "subject": "500 MiB",
+    "purpose": "",
+    "alt": "500 MiB",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ex-500mib-10m",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-clarity.svg",
+    "subject": "Clarity analytics",
+    "purpose": "",
+    "alt": "Clarity analytics",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-clarity",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F2F4F6;--surface:#FFFFFF;--surface-alt:#E4E8EC;--text:#1A1D21;--text-muted:#4A5A6A;--accent:#B8232F;--on-accent:#FFFFFF;--secondary:#4A5A6A;--line:#C9D0D6;--radius:14px;--field:#B8232F;--field-text:#FFFFFF}\nbody{font-family:'Public Sans',system-ui,sans-serif;color:var(--text);background:var(--background)}\nh1,h2,h3{font-family:'Schibsted Grotesk','Public Sans',sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}\np{text-wrap:pretty}\n.ss-header,.ss-hero{background:var(--field);color:var(--field-text)}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;min-height:48px;font-weight:600;transition:background-color 150ms ease}\n.ss-primary:hover{background:#9A1C27}\n.ss-primary:active{background:#7F161F}\n.ss-primary:focus-visible{outline:3px solid var(--field-text);outline-offset:2px;box-shadow:0 0 0 2px var(--accent)}\n.ss-primary[aria-disabled=\"true\"]{opacity:.55}\n.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:10px;min-height:48px}\n.ss-secondary:hover{background:var(--surface-alt)}\n.ss-secondary:active{background:#D5DBE1}\n.ss-secondary:focus-visible{outline:3px solid var(--field-text);outline-offset:2px;box-shadow:0 0 0 2px var(--accent)}\ninput,select{appearance:none;background-color:var(--surface);border:2px solid var(--line);border-radius:10px;min-height:48px;color:var(--text);font:inherit;transition:border-color 150ms ease}\ninput:hover,select:hover{border-color:var(--text-muted)}\ninput:focus-visible,select:focus-visible{border-color:var(--accent);outline:3px solid #B8232F55}\ninput:disabled,select:disabled{opacity:.55}\nselect{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}\n.cap-bar{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--surface-alt)}\n.cap-bar>i{display:block;height:100%;transition:width 200ms ease-out}\n.cap-video{background:var(--accent)}\n.cap-audio{background:var(--secondary)}\n@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "bitrate-budget",
+    "bitrate-budget-spec"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Video Bitrate Calculator",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Video File Size Budget Calculator is an independent site, not affiliated with Discord or any other platform it names. Its results are estimates to encode at, not a guarantee of final file size."
+}
