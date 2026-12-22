@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-22 · QA sample audio-fills-cap (bitrate-budget-spec) cannot pass: it demands the error output equals "0" and also contains "audio", and QA's probe reads one text for both (equals on the trimmed text, contains on the same outp — why: Read in QA's tool-sample-probe evaluateToolSpecAssertions on 2026-12-22; expected values are not amendable, so this needs the plan's sample changed, not the site. (from run_c9572fdc-4b6)
 - 2026-12-22 · Production /api/_site/events stores nothing: no D1 database exists for this site because the owner's Cloudflare account is at its D1 database limit; no binding was added on purpose. — why: `wrangler d1 create video-file-size-budget-calculator-production` refused with the account-limit error on 2026-12-22; a deploy with an unrecorded or borrowed binding would drop or fake one, so the owner must free a database slot first. (from run_973cc5f6-7f0)
 - 2026-12-22 · The contact form and /api/_site/events answer 503 not_connected because the site has no D1 database: the owner's Cloudflare account is at its D1 database limit, and no database named video-file-size-budget-calculator may — why: `npx wrangler d1 create video-file-size-budget-calculator-preview` is refused with the account-limit error (2026-12-22); wrangler.toml holds no DB binding on purpose, so no deploy drops or fakes one. (from run_344cb1e0-5b7)
 
