@@ -1,0 +1,83 @@
+{
+  "title": "Video File Size Calculator: Bitrate × Duration to MB/MiB",
+  "description": "Enter a bitrate and duration to see how big your video export will be, in MB and MiB, with audio and container overhead counted in.",
+  "h1": "Video File Size Calculator",
+  "heroText": "Type a video bitrate and a duration and the export size appears below, in MB and MiB, with the audio track and a spare share for container overhead already added. Audio bitrate defaults to 128 kbps and the spare share to 3%, the same options and defaults as the home calculator.",
+  "ctas": [
+    {
+      "label": "Work backwards from an upload limit",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "The calculator",
+      "body": "Enter a video bitrate and a duration; the file size shows in MB and MiB next to a copy button. Audio bitrate and the spare share sit under the More options toggle, and the input stays visible at 320×568."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Two main inputs give one result: the video bitrate your export will use, and the length of the video. Audio and spare share sit under the same More options toggle as the home page, so the defaults are enough for a first answer.",
+      "items": [
+        {
+          "title": "Video bitrate",
+          "body": "The average video bitrate of your export, in Mbps. This is the number your encoder settings ask for."
+        },
+        {
+          "title": "Duration",
+          "body": "How long the video runs. The duration sets the seconds the bitrate is multiplied by."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 8 Mbps, 10-minute 1080p export",
+      "body": "With a video bitrate of 8 Mbps, a duration of 10 minutes, the default 128 kbps audio bitrate and the default 3% spare share, the result is 627.9 MB, or 598.8 MiB. This sample was checked against the calculator engine and a hand calculation: (8,000 + 128) kbps × 600 seconds ÷ 8 = 609.6 MB, plus 3% spare share. The resolution of the export does not enter the sum; the bitrate you set is what decides the size."
+    },
+    {
+      "id": "what-goes-into-the-size",
+      "title": "What goes into the size",
+      "body": "Audio bitrate and the spare share for container overhead are added into the size, mirroring the home page's logic run in reverse: size = (video + audio bitrate) × seconds, plus the spare share. That is why the result is larger than video bitrate × duration alone, and why a file built from this page's figure still fits where you send it.",
+      "items": [
+        {
+          "title": "Audio track",
+          "body": "The audio bitrate is added to the video bitrate before multiplying, so the sound is never left out of the total."
+        },
+        {
+          "title": "Container overhead",
+          "body": "The spare share is added on top at the end, covering the metadata and structure the container wraps around the streams."
+        }
+      ]
+    },
+    {
+      "id": "reverse-direction",
+      "title": "Starting from a target file size instead",
+      "body": "If you already know the upload limit and want the average bitrate that fits under it, work the other way: the [video bitrate calculator](/) takes a target file size in MB or MiB, subtracts the audio bitrate and the spare share for container overhead, and returns the average video bitrate to set. Resolution and frame rate only matter there for the quality hint, not for the size itself. The link runs both ways, so you can move between the two directions whenever your starting point changes."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about file size from bitrate",
+      "body": "Short answers to the ways this calculation is usually asked."
+    },
+    {
+      "id": "calculate-your-export-size",
+      "title": "Calculate your export size",
+      "body": "Enter your bitrate and duration in the calculator at the top of this page and the size in MB and MiB is there in one step, ready to copy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How big will my video be?",
+      "answer": "Take your video bitrate, add the audio bitrate, multiply by the length in seconds, divide by 8 for bytes, then add the spare share. The calculator above does exactly that: type the bitrate and duration and read the size in MB and MiB."
+    },
+    {
+      "question": "How do I calculate video size from bitrate and duration?",
+      "answer": "Size = (video + audio bitrate) × seconds, plus the spare share for container overhead. In Mbps and minutes: multiply the total Mbps by the minutes by 60 and divide by 8 to get MB before the spare share. The result shows in both MB and MiB, since a platform's limit may be stated in either unit."
+    },
+    {
+      "question": "How do I convert a bitrate to a file size?",
+      "answer": "A bitrate is a size per second, so converting one to a file size is a multiplication by the duration. An 8 Mbps export runs to 609.6 MB over 10 minutes before the spare share is added, as the worked example above shows. If you need the opposite — an average bitrate from an upload limit — use the [video bitrate calculator](/) on the home page."
+    }
+  ]
+}

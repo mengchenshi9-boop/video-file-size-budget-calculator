@@ -30,7 +30,7 @@
         },
         {
           "title": "4. Get the video bitrate",
-          "body": "The answer appears in kbps and Mbps, with the file it produces and a copy button."
+          "body": "The answer appears in kbps and Mbps, with the file it produces and a copy button. Already know the bitrate? The [video file size calculator](/video-file-size-calculator/) turns it into MB and MiB."
         },
         {
           "title": "5. Read the quality hint",
