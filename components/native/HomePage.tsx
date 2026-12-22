@@ -16,12 +16,13 @@ function renderSection(section: NativeRouteProps["content"]["sections"][number],
     );
   }
   if (id === "example" && section.table) {
+    const { rows, columns } = section.table;
     return (
       <Section key={id} id={id} title={section.title} lead={section.body}>
         <div className="ss-scroll">
           <table className="site-table" aria-label={section.table.caption}>
-            <thead><tr>{section.table.columns.map((c) => <th key={c}>{c}</th>)}</tr></thead>
-            <tbody>{section.table.rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, i) => i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody>
+            <thead><tr>{columns.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+            <tbody>{rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={columns[0]}>{cell}</th> : <td key={i} data-label={columns[i]}>{cell}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </Section>

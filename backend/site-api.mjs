@@ -48,8 +48,13 @@ export async function handleApi(request, env) {
     }
     try {
       await env.DB.prepare(
-        "INSERT INTO shipsite_contact_messages (name, email, message, page, created_at) VALUES (?, ?, ?, ?, ?)",
-      ).bind(text(body?.name, 120), email, message, text(body?.page, 200) || "/contact/", new Date().toISOString()).run();
+        "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
+      ).bind(
+        "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""),
+        text(body?.page, 200) || "/contact/",
+        JSON.stringify({ name: text(body?.name, 120), email, message }),
+        new Date().toISOString(),
+      ).run();
       return json({ ok: true });
     } catch {
       return json({ ok: false, error: "not_stored", message: "The message was not stored. Try again in a moment." }, 500);
