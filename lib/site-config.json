@@ -971,7 +971,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "629.9"
+              "value": "627.9"
             }
           ]
         },

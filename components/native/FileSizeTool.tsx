@@ -88,7 +88,7 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
           <div className="bb-field">
             <label htmlFor={id("mbps")}>{t.videoBitrateLabel} <span className="bb-unit">{t.mbps}</span></label>
             <input id={id("mbps")} data-tool-input="video-bitrate" type="text" inputMode="decimal" value={mbps} aria-invalid={!(videoKbps > 0)} onChange={(e) => setMbps(e.target.value)} />
-            {!(videoKbps > 0) ? <p className="bb-error">{mbpsN === null || Number.isNaN(mbpsN) ? t.invalidField : t.invalidBitrate}</p> : null}
+            {mbps.trim() !== "" && !(videoKbps > 0) ? <p className="bb-error" role="alert" data-tool-error>{mbpsN === null || Number.isNaN(mbpsN) ? t.invalidField : t.invalidBitrate}</p> : null}
           </div>
           <fieldset className="bb-field bb-duration">
             <legend>{t.durationLabel}</legend>
