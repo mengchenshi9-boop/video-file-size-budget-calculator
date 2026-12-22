@@ -41,7 +41,8 @@ async function readTool(page) {
 }
 
 async function driveTool(page, tag, phone) {
-  const id = (n) => page.locator(`[data-input="${n}"]`);
+  const id = (n) => page.locator(`[data-tool-input="${n}"]`);
+  const openMore = async () => { const d = page.locator("[data-tool-options]"); if (!(await d.evaluate((el) => el.open))) await d.locator("summary").click(); };
   await page.goto(base + "/", { waitUntil: "networkidle" });
 
   // 1. Default: Discord free 25 MB, 1:00, 128 kbps, 3% spare → 3,109 kbps, 24.3 MB.
@@ -51,7 +52,7 @@ async function driveTool(page, tag, phone) {
   note(`${tag} budget bar audio+video+spare`, (await page.locator(".cap-bar i").count()) === 2 && /%/.test(third), `video segment ${third}`);
 
   // 2. Keyboard: Tab to the preset select and change it.
-  await page.locator('[data-input="preset"]').focus();
+  await page.locator('[data-tool-input="preset"]').focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   r = await readTool(page);
@@ -75,22 +76,22 @@ async function driveTool(page, tag, phone) {
 
   // 4. Custom limit + unit select.
   await id("preset").selectOption("custom");
-  await id("unit").selectOption("mb");
-  await id("limit").fill("150");
+  await openMore(); await id("unit-bytes").selectOption("1000000");
+  await id("limit-value").fill("150");
   r = await readTool(page);
   e = expected(150, 60, 128, 0.03);
   note(`${tag} custom 150 MB`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
-  await id("unit").selectOption("mib");
+  await id("unit-bytes").selectOption("1048576");
   r = await readTool(page);
   note(`${tag} unit → MiB`, num(r.kbps) > e.kbps && /MiB/.test(r.size), `${r.kbps} kbps, ${r.size}`);
-  await id("unit").selectOption("mb");
-  await id("limit").fill("abc");
+  await openMore(); await id("unit-bytes").selectOption("1000000");
+  await id("limit-value").fill("abc");
   r = await readTool(page);
-  note(`${tag} invalid limit shows error by the field`, (await page.locator(".bb-inputs .bb-error").first().isVisible()) && (await id("limit").getAttribute("aria-invalid")) === "true", r.state);
-  await id("limit").fill("25");
+  note(`${tag} invalid limit shows error by the field`, (await page.locator(".bb-inputs .bb-error").first().isVisible()) && (await id("limit-value").getAttribute("aria-invalid")) === "true", r.state);
+  await id("limit-value").fill("25");
 
   // 5. Duration fields.
-  const dur = page.locator('[data-input="duration"] input');
+  const dur = page.locator('[data-tool-input="duration"] input');
   await dur.nth(0).fill(""); await dur.nth(1).fill("5"); await dur.nth(2).fill("0");
   r = await readTool(page);
   e = expected(25, 300, 128, 0.03);
@@ -101,30 +102,30 @@ async function driveTool(page, tag, phone) {
   e = expected(524.288, 7200, 128, 0.03);
   note(`${tag} duration 2 h`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
   await dur.nth(0).fill("0"); await dur.nth(1).fill("0"); await dur.nth(2).fill("0");
-  const err = page.locator('[data-input="duration"] .bb-error');
+  const err = page.locator('[data-tool-input="duration"] .bb-error');
   note(`${tag} zero duration explains itself`, (await err.count()) === 1 && (await err.first().isVisible()), await err.first().textContent().catch(() => ""));
   await dur.nth(1).fill("1");
 
   // 6. More options: audio, spare, resolution.
   await id("preset").selectOption("discord-free");
   await page.locator("details.bb-more summary").click();
-  await id("audio").fill("320");
+  await openMore(); await id("audio-kbps").fill("320");
   r = await readTool(page);
   e = expected(25, 60, 320, 0.03);
   note(`${tag} audio 320 kbps`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
-  await id("audio").fill("-5");
+  await id("audio-kbps").fill("-5");
   note(`${tag} negative audio flagged`, (await page.locator(".bb-more .bb-error").first().isVisible()), "error by the field");
-  await id("audio").fill("128");
-  await id("spare").selectOption("0.1");
+  await id("audio-kbps").fill("128");
+  await openMore(); await id("headroom").selectOption("10");
   r = await readTool(page);
   e = expected(25, 60, 128, 0.1);
   note(`${tag} spare 10%`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
-  await id("spare").selectOption("0");
+  await id("headroom").selectOption("0");
   r = await readTool(page);
   e = expected(25, 60, 128, 0);
   note(`${tag} spare 0%`, num(r.kbps) === e.kbps, `${r.kbps} kbps`);
-  await id("spare").selectOption("0.03");
-  await id("resolution").selectOption("4K");
+  await id("headroom").selectOption("3");
+  await openMore(); await id("resolution").selectOption("4K");
   r = await readTool(page);
   note(`${tag} 4K at 3,109 kbps reads as too low`, /low|tight|soft|not enough|thin|blocky|blur/i.test(r.quality), r.quality);
   await id("resolution").selectOption("480p");
@@ -133,10 +134,10 @@ async function driveTool(page, tag, phone) {
   await id("resolution").selectOption("720p");
 
   // 7. Audio alone fills the limit → error state, then recovery.
-  await id("audio").fill("3400");
+  await id("audio-kbps").fill("3400");
   r = await readTool(page);
   note(`${tag} audio over the limit`, r.state === "error" && r.error === "audio_fills_limit", `state ${r.state}`);
-  await id("audio").fill("128");
+  await id("audio-kbps").fill("128");
   r = await readTool(page);
   note(`${tag} recovers`, r.state === "result" && num(r.kbps) === 3109, `${r.kbps} kbps`);
 

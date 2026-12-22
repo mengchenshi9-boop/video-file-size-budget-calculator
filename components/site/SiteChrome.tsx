@@ -15,7 +15,7 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
   return <>{links.map((item) => navLink(item.href, item.label, cur))}</>;
 }
 
-export function SiteHeader({ config, current, t }: { config: SiteConfig; current?: string; t: UiStrings }) {
+export function SiteHeader({ config, current, currentPath, t }: { config: SiteConfig; current?: string; currentPath?: string; t: UiStrings }) {
   const nav = config.nav ?? [];
   const logo = config.brandLogo
     ? <img src={config.brandLogo} alt="" width={28} height={28} />
