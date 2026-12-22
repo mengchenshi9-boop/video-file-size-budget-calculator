@@ -26,7 +26,7 @@
         },
         {
           "title": "3. Check the audio bitrate",
-          "body": "It is filled in for you at 128 kbps under More options; change it if your export uses another value."
+          "body": "It is filled in for you under More options; change it if your export uses another value."
         },
         {
           "title": "4. Get the video bitrate",
@@ -34,18 +34,18 @@
         },
         {
           "title": "5. Read the quality hint",
-          "body": "Pick your resolution and, if that bitrate is low for it, the result says so."
+          "body": "Pick your resolution under More options and the result says whether the bitrate is low for it."
         }
       ]
     },
     {
       "id": "bitrate-formula",
       "title": "The bitrate formula",
-      "body": "File size is bitrate multiplied by time. The spare share is a percent of the upload limit itself, kept free for encoder overshoot and taken from video and audio together, so the video bitrate is the limit less the spare and the audio, divided by the seconds. A 10 Mbps video runs to 600 megabits in 60 seconds, about 75 MB. Bitrates are counted in bits and file sizes in bytes, with 8 bits to a byte; 1 MB is 1,000,000 bytes and 1 MiB is 1,048,576 bytes. The result is an average bitrate estimate: the final file size is not promised, since a single-pass export and the container can add a little.",
+      "body": "File size is bitrate multiplied by time, so the bitrate is the limit less the audio, divided by the seconds. A 10 Mbps video runs to 600 megabits in 60 seconds, about 75 MB. Bitrates are counted in bits and file sizes in bytes, with 8 bits to a byte. The result is an average bitrate estimate: the final file size is not promised, since a single-pass export and the container can add a little.",
       "items": [
         {
           "title": "Video bitrate in kbps",
-          "body": "limit in kilobits × (1 − spare share) ÷ seconds − audio kbps. The spare share is a percent of the upload limit kept free for encoder overshoot, applied to video and audio together; it can be 0, 3, 5 or 10% and is 3% by default. The figure is rounded down to a whole kbps so the video never spends more than the budget."
+          "body": "limit in kilobits × (1 − spare share) ÷ seconds − audio kbps. The spare share can be 0, 3, 5 or 10% and is 3% by default; each step gives the video a little less and keeps the file further under the limit. The figure is rounded down to a whole kbps so the video never spends more than the budget."
         },
         {
           "title": "MB or MiB",
@@ -60,15 +60,11 @@
     {
       "id": "quality-check",
       "title": "Is that bitrate enough?",
-      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the answer is judged against your resolution, not on its own. Set the resolution under More options and the result compares it with a rough bits-per-pixel floor.",
+      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the result is judged against your resolution.",
       "items": [
         {
           "title": "H.264 needs the most",
           "body": "At a given resolution, H.264 wants more bitrate than H.265 or AV1 for the same look. A budget that suits H.264 is generous for the newer codecs."
-        },
-        {
-          "title": "Two-pass hits the target",
-          "body": "A [variable-bitrate](https://en.wikipedia.org/wiki/Variable_bitrate) export in two-pass mode measures the video first, then spends the budget so the file lands near the target file size. A single pass can drift over."
         }
       ]
     },
@@ -168,11 +164,11 @@
   "faq": [
     {
       "question": "What bitrate should I use for a 25 MB upload?",
-      "answer": "For a one-minute clip at 128 kbps audio, about 3,105 kbps of video with the default 3% spare share. A shorter clip can spend more per second: the number depends on length, so type both into the calculator."
+      "answer": "For a one-minute clip, the figure in the [worked examples](#example) above. A shorter clip can spend more per second: the number depends on length, so type both into the calculator."
     },
     {
       "question": "Why did my export come out larger than the result?",
-      "answer": "The result assumes a constant average bitrate. A single-pass variable-bitrate export can overshoot, and the container (metadata, audio padding) adds a little. Use the spare share setting or two-pass encoding to land safely under the limit."
+      "answer": "The result assumes a constant average bitrate. A single-pass [variable-bitrate](https://en.wikipedia.org/wiki/Variable_bitrate) export can overshoot, and the container (metadata, audio padding) adds a little. Use the spare share setting, or a two-pass export that measures the video first and spends the budget so the file lands near the target, as explained under [Is that bitrate enough?](#quality-check)."
     },
     {
       "question": "Does this work for live streams?",
