@@ -103,7 +103,21 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
     if (!shown) return;
     track("copy_bitrate", {});
     try {
-      await navigator.clipboard.writeText(kbpsText);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(kbpsText);
+      } else {
+        // Older or restricted contexts: a selected field still copies.
+        const ta = document.createElement("textarea");
+        ta.value = kbpsText;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const done = document.execCommand("copy");
+        ta.remove();
+        if (!done) throw new Error("copy refused");
+      }
       setCopied("ok");
     } catch {
       setCopied("fail");

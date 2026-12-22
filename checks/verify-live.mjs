@@ -25,7 +25,7 @@ function watch(page) {
     consoleErrors.push(`${text.slice(0, 160)}`);
   });
   page.on("requestfailed", (r) => { if (r.url().startsWith(base)) failedRequests.push(`${r.method()} ${new URL(r.url()).pathname} ${r.failure()?.errorText ?? ""}`); });
-  page.on("response", (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !/\/api\/_site\/contact/.test(r.url())) failedRequests.push(`${r.status()} ${new URL(r.url()).pathname}`); });
+  page.on("response", (r) => { if (r.url().startsWith(base) && r.status() >= 400) failedRequests.push(`${r.status()} ${new URL(r.url()).pathname}`); });
 }
 
 async function readTool(page) {
@@ -143,7 +143,7 @@ async function driveTool(page, tag, phone) {
 
   // 8. Copy (clipboard may be refused in a headless context: the state must still answer).
   const ctx = page.context();
-  if (!phone && browserName === "chromium") await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base }).catch(() => {});
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base }).catch(() => {});
   await page.locator(".bb-copy").click();
   await page.waitForTimeout(300);
   const copied = (await page.locator(".bb-copy").textContent()) ?? "";
@@ -212,7 +212,11 @@ async function drivePages(page, tag) {
   for (const a of anchors) { if (!(await page.locator(`[id="${a.slice(1)}"]`).count())) missing.push(a); }
   note(`${tag} in-page anchors have targets`, anchors.length > 0 && missing.length === 0, `${anchors.length} anchors${missing.length ? `, missing ${missing.join(",")}` : ""}`);
   // Unknown address is a real 404 page.
+  const failedBefore = failedRequests.length;
+  const errsBefore = consoleErrors.length;
   const nf = await page.goto(base + "/no-such-page/", { waitUntil: "networkidle" });
+  failedRequests.length = failedBefore; // this 404 is the one asked for
+  consoleErrors.length = errsBefore;
   const nfText = await page.locator("main, body").first().innerText();
   note(`${tag} unknown address is a 404 page with text`, nf.status() === 404 && nfText.length > 40, `status ${nf.status()}`);
 }
@@ -230,7 +234,7 @@ async function driveContact(page, tag) {
   await form.locator('button[type="submit"]').click();
   await page.waitForFunction(() => /sent|stored|thank|received/i.test(document.querySelector("[data-shipsite-status]")?.textContent ?? ""), null, { timeout: 15000 }).catch(() => {});
   const text = (await status.textContent()) ?? "";
-  note(`${tag} contact message stored`, /sent|stored|thank|received/i.test(text), text);
+  note(`${tag} contact message stored`, /stored|thank|received/i.test(text) && !/not stored|not connected|refused/i.test(text), text);
 }
 
 const browser = browserName === "webkit" ? await webkit.launch() : await chromium.launch();
