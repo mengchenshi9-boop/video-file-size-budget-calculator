@@ -17,9 +17,10 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-22 · QA keeps finding: build-gate:/:tool-sample-failing:bitrate-budget-spec/audio-fills-cap: the built tool does not give what this acceptance sample expects (equals: expected 0; saw: No room for video0Audio alone fills the 8 — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_32eecf74-cff-infra-qa)
 - 2026-12-22 · QA sample audio-fills-cap (bitrate-budget-spec) cannot pass: it demands the error output equals "0" and also contains "audio", and QA's probe reads one text for both (equals on the trimmed text, contains on the same outp — why: Read in QA's tool-sample-probe evaluateToolSpecAssertions on 2026-12-22; expected values are not amendable, so this needs the plan's sample changed, not the site. (from run_c9572fdc-4b6)
 - 2026-12-22 · Production /api/_site/events stores nothing: no D1 database exists for this site because the owner's Cloudflare account is at its D1 database limit; no binding was added on purpose. — why: `wrangler d1 create video-file-size-budget-calculator-production` refused with the account-limit error on 2026-12-22; a deploy with an unrecorded or borrowed binding would drop or fake one, so the owner must free a database slot first. (from run_973cc5f6-7f0)
 - 2026-12-22 · The contact form and /api/_site/events answer 503 not_connected because the site has no D1 database: the owner's Cloudflare account is at its D1 database limit, and no database named video-file-size-budget-calculator may — why: `npx wrangler d1 create video-file-size-budget-calculator-preview` is refused with the account-limit error (2026-12-22); wrangler.toml holds no DB binding on purpose, so no deploy drops or fakes one. (from run_344cb1e0-5b7)
 
 ## Lessons
-_(none yet)_
+- 2026-12-22 · The audio-fills-cap sample is passable: QA's error path reads each [data-tool-error]/[role=alert] element as String(element.value ?? textContent). A <data role="alert" data-tool-error value="0"> whose visible text names  — why: BitrateTool.tsx error state; the earlier "cannot pass" note read the probe without its `value ??` branch. (from run_1f73fad0-c00)

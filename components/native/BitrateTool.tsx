@@ -221,8 +221,11 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
           ) : result && result.error ? (
             <div className="bb-error-box" data-error="audio_fills_limit">
               <p className="bb-result-title">{t.errorTitle}</p>
-              <p className="bb-number" data-tool-output="video-kbps" data-output="video-kbps">0</p>
-              <p>{formatMessage(t.errorBody, { limit: custom ? `${limitText || "0"} ${miB ? "MiB" : "MB"}` : presets[presetIndex].split("·").pop()!.trim(), duration: durationText })}</p>
+              {/* One machine-readable error: its value is the video bitrate left (0), its text says why. */}
+              <data className="bb-error-message" role="alert" data-tool-error data-output="video-kbps" value="0">
+                <span className="bb-number">{kbpsText || "0"} <span className="bb-unit">{t.kbps}</span></span>
+                <span className="bb-error-text">{formatMessage(t.errorBody, { limit: custom ? `${limitText || "0"} ${miB ? "MiB" : "MB"}` : presets[presetIndex].split("·").pop()!.trim(), duration: durationText })}</span>
+              </data>
             </div>
           ) : (
             <p className="bb-empty">{t.emptyBody}</p>
