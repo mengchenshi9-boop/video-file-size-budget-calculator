@@ -196,12 +196,17 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleApi } from "./backend/site-api.mjs";
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const url = new URL(request.url);
+    const api = url.pathname.startsWith("/api/") ? await handleApi(request, env) : null;
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -218,6 +223,8 @@ export default {
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    // A preview is never indexed: the header covers pages and the built 404 alike.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
@@ -247,3 +254,4 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
