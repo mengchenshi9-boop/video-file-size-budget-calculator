@@ -31,10 +31,6 @@
         {
           "title": "4. Get the video bitrate",
           "body": "The answer appears in kbps and Mbps, with the file it produces and a copy button. Already know the bitrate? The [video file size calculator](/video-file-size-calculator/) turns it into MB and MiB."
-        },
-        {
-          "title": "5. Read the quality hint",
-          "body": "Pick your resolution under More options and the result says whether the bitrate is low for it."
         }
       ]
     },
@@ -60,7 +56,7 @@
     {
       "id": "quality-check",
       "title": "Is that bitrate enough?",
-      "body": "The same bitrate looks sharp at 720p and soft at 4K, so the result is judged against your resolution.",
+      "body": "Pick your resolution under More options and the result says whether the bitrate is low for it: the same bitrate looks sharp at 720p and soft at 4K, so the answer is judged against that resolution.",
       "items": [
         {
           "title": "H.264 needs the most",
@@ -71,7 +67,7 @@
     {
       "id": "example",
       "title": "Worked examples",
-      "body": "Each row is what the calculator returns for those inputs with the default 3% spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
+      "body": "Each row is what the calculator returns for those inputs. Discord is the common case: 25 MB free and 500 MB Nitro are the values usually listed, which this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
       "table": {
         "caption": "Upload limit, length and audio in; video bitrate out",
         "columns": [
