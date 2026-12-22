@@ -889,6 +889,114 @@
       "execution": "client",
       "privacy": "in-browser",
       "privacyNote": "Your numbers stay in your browser and are not sent anywhere."
+    },
+    {
+      "id": "file-size-spec",
+      "title": "Video file size calculator",
+      "jtbd": "From a video bitrate in Mbps, a duration in hours, minutes and seconds, an audio bitrate in kbps and a spare share, compute the estimated file size in MB and MiB as (video kbps + audio kbps) × seconds ÷ 8 × (1 + spare share)",
+      "inputs": [
+        {
+          "id": "video-bitrate",
+          "kind": "number",
+          "label": "Video bitrate (Mbps)",
+          "placeholder": "8",
+          "required": true
+        },
+        {
+          "id": "duration-h",
+          "kind": "number",
+          "label": "Hours",
+          "placeholder": "0"
+        },
+        {
+          "id": "duration-m",
+          "kind": "number",
+          "label": "Minutes",
+          "placeholder": "10",
+          "required": true
+        },
+        {
+          "id": "duration-s",
+          "kind": "number",
+          "label": "Seconds",
+          "placeholder": "0"
+        },
+        {
+          "id": "audio-kbps",
+          "kind": "number",
+          "label": "Audio bitrate (kbps)",
+          "placeholder": "128",
+          "required": true
+        },
+        {
+          "id": "headroom",
+          "kind": "select",
+          "label": "Spare share",
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": "0%"
+            },
+            {
+              "value": "3",
+              "label": "3%"
+            },
+            {
+              "value": "5",
+              "label": "5%"
+            },
+            {
+              "value": "10",
+              "label": "10%"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Estimated file size",
+        "description": "size in MB, the same size in MiB, a sentence with the size and duration, and the video, audio and spare share"
+      },
+      "acceptance": [
+        {
+          "id": "8mbps-10m",
+          "given": {
+            "video-bitrate": "8",
+            "duration-h": "0",
+            "duration-m": "10",
+            "duration-s": "0",
+            "audio-kbps": "128",
+            "headroom": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "629.9"
+            }
+          ]
+        },
+        {
+          "id": "zero-bitrate",
+          "given": {
+            "video-bitrate": "0",
+            "duration-h": "0",
+            "duration-m": "10",
+            "duration-s": "0",
+            "audio-kbps": "128",
+            "headroom": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter a bitrate above zero."
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your numbers stay in your browser and are not sent anywhere."
     }
   ],
   "runtimeRequirements": {

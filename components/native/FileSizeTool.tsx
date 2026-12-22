@@ -82,7 +82,7 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
 
   const id = (n: string) => `${base}-${n}`;
   return (
-    <div className="bb" data-capability="bitrate-budget-spec" data-operation="formula" data-state={result ? "result" : "idle"} data-tool="file-size">
+    <div className="bb" data-capability="file-size-spec" data-operation="formula" data-state={result ? "result" : mbpsN !== null && !(videoKbps > 0) ? "error" : "idle"} data-tool="file-size">
       <div className="bb-grid">
         <div className="bb-inputs">
           <div className="bb-field">
@@ -90,7 +90,7 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
             <input id={id("mbps")} data-tool-input="video-bitrate" type="text" inputMode="decimal" value={mbps} aria-invalid={!(videoKbps > 0)} onChange={(e) => setMbps(e.target.value)} />
             {!(videoKbps > 0) ? <p className="bb-error">{mbpsN === null || Number.isNaN(mbpsN) ? t.invalidField : t.invalidBitrate}</p> : null}
           </div>
-          <fieldset className="bb-field bb-duration" data-tool-input="duration">
+          <fieldset className="bb-field bb-duration">
             <legend>{t.durationLabel}</legend>
             <div className="bb-row bb-3">
               <div><label htmlFor={id("h")}>{t.hoursLabel}</label><input id={id("h")} data-tool-input="duration-h" type="text" inputMode="numeric" value={h} onChange={(e) => setH(e.target.value)} /></div>
