@@ -12,7 +12,13 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
   const closing = sections[sections.length - 1];
   const rest = sections.filter((s) => s !== about && s !== closing);
   const cta = content.ctas?.[0];
-  const closingAction = <a className="ss-primary site-button" href="#calculator">{t.fileSizeClosingAction}</a>;
+  // The page ends back at its own tool: the action returns to the calculator on this page.
+  const closingAction = <a className="ss-primary site-button" href="#tool">{t.fileSizeClosingAction}</a>;
+  // Order the page as its visitors ask: the content sections and the next-step
+  // pointer first, the questions after them, and the closing return to the tool last.
+  const questions = rest.find((s) => s.id === "faq");
+  const body = rest.filter((s) => s !== questions);
+
   return (
     <div className="site-page">
       <SkipLink t={t} />
@@ -23,7 +29,7 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
             <FileSizeTool t={t} language={config.language || "en"} />
           </ToolFrame>
         </HeroTool>
-        {rest.map((section) => {
+        {body.map((section) => {
           if (section.id === "faq") {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
@@ -53,8 +59,13 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
           }
           return <Section key={section.id} id={section.id} title={section.title} lead={section.body} />;
         })}
-        <Closing id={closing.id} title={closing.title} line={closing.body} action={closingAction} />
         {cta ? <Section id="next-tool" title={t.fileSizeNext}><p><a className="ss-primary site-button" href={cta.href}>{cta.label}</a></p></Section> : null}
+        {questions ? [questions].map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <Faq items={(content.faq ?? []).map((f) => ({ question: f.question, answer: f.answer }))} />
+          </Section>
+        )) : null}
+        <Closing id={closing.id} title={closing.title} line={closing.body} action={closingAction} />
       </main>
       <SiteFooter config={config} t={t} />
     </div>

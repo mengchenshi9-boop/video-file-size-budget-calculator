@@ -198,7 +198,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
           </details>
         </div>
 
-        <div className="bb-result" data-tool-output={shown ? "result" : undefined} aria-live="polite">
+        <div className="bb-result" data-tool-output="result" aria-live="polite">
           {shown ? (
             <>
               <div className="cap-bar" role="img" aria-label={formatMessage(t.budgetAria, { audio: pct(shown.audioKbits), video: pct(shown.videoKbits), spare: pct(shown.spareKbits), limit: "100%" })}>
@@ -218,7 +218,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
               {copied === "fail" ? <p className="bb-error" role="alert">{t.copyFailed}</p> : null}
             </>
           ) : result && result.error ? (
-            <div className="bb-error-box" role="alert" data-error="audio_fills_limit">
+            <div className="bb-error-box" data-error="audio_fills_limit">
               <p className="bb-result-title">{t.errorTitle}</p>
               <p className="bb-number" data-tool-output="video-kbps" data-output="video-kbps">0</p>
               <p>{formatMessage(t.errorBody, { limit: custom ? `${limitText || "0"} ${miB ? "MiB" : "MB"}` : presets[presetIndex].split("·").pop()!.trim(), duration: durationText })}</p>
