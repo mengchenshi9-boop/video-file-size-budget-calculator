@@ -66,7 +66,7 @@ a { color: inherit; }
 .ss-hero { background: var(--field); color: var(--field-text); padding-bottom: 56px; }
 .ss-hero-head h1 { font-size: clamp(28px, 3.2vw, 40px); }
 .ss-hero-intro { color: var(--text); margin-top: 20px; max-width: 78ch; }
-.ss-hero-intro p { color: #fff; max-width: 80ch; }
+.ss-hero-intro p { color: #fff; }
 
 /* Tool */
 .ss-tool { background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 24px; }
@@ -132,7 +132,8 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 .ss-faq-item summary:hover { color: var(--accent); }
 .site-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .site-table caption { text-align: left; font-weight: 600; padding: 0 0 12px; caption-side: top; width: auto; }
-.ss-section p, .ss-section li, .document-page p, .document-page li { max-width: 80ch; }
+/* Prose lines of 45–75 characters: the kit's own measure (80ch) narrowed site-wide. */
+:root { --ss-measure: 56ch; }
 .ss-faq, .ss-faq-item { border: 0 !important; }
 .ss-faq { gap: var(--space-2xs, 8px); }
 .ss-faq-item { background: color-mix(in srgb, var(--text) 5%, transparent); border-radius: var(--radius-control, 8px); padding: 0 var(--space-s, 16px); margin-bottom: 8px; }
@@ -160,6 +161,10 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 
 /* Inner pages: the tool's vocabulary (stacked budget bars) carries the reading page. */
 .inner-page { padding: var(--ss-sec, 48px) 0 72px; }
+/* One head for every inner page: the tool's red field, as the home page opens. */
+.inner-page > .ss-section:first-child { background: var(--field); color: var(--field-text); }
+.inner-page > .ss-section:first-child > .ss-container > .ss-head :where(h1, .ss-lead) { color: var(--field-text); }
+.ss-updated { margin: 16px 0 0; font-size: 14px; color: var(--text-muted); }
 .document-page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
 .document-summary { margin: 0 0 40px; font-size: 1.125rem; max-width: 68ch; }
 .document-list { margin: 0; padding-left: 1.2em; }

@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Video bitrate",
-          "body": "The average video bitrate of your export, in Mbps. This is the number your encoder settings ask for."
+          "body": "The average video bitrate of your export, in Mbps. This is the number your encoder settings ask for, in bits per second as [data rates are measured](https://en.wikipedia.org/wiki/Data_rate)."
         },
         {
           "title": "Duration",
@@ -38,22 +38,22 @@
     {
       "id": "what-goes-into-the-size",
       "title": "What goes into the size",
-      "body": "Audio bitrate and the spare share for container overhead are added into the size, mirroring the home page's logic run in reverse: size = (video + audio bitrate) × seconds, plus the spare share. That is why the result is larger than video bitrate × duration alone, and why a file built from this page's figure still fits where you send it.",
+      "body": "This video file size calculator adds the audio bitrate and the spare share for container overhead into the size, mirroring the home page's logic run in reverse: size = (video + audio bitrate) × seconds, plus the spare share. That is why the result is larger than video bitrate × duration alone, and why a file built from this page's figure still fits where you send it.",
       "items": [
         {
           "title": "Audio track",
-          "body": "The audio bitrate is added to the video bitrate before multiplying, so the sound is never left out of the total."
+          "body": "The audio bitrate is added to the video bitrate before multiplying, so the sound is never left out of the total. The default, 128 kbps, is a typical rate for [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) stereo sound."
         },
         {
           "title": "Container overhead",
-          "body": "The spare share is added on top at the end, covering the metadata and structure the container wraps around the streams."
+          "body": "The spare share is added on top at the end, covering the metadata and structure the container wraps around the streams, as an [MP4](https://en.wikipedia.org/wiki/MPEG-4_Part_14) or [Matroska](https://en.wikipedia.org/wiki/Matroska) file does."
         }
       ]
     },
     {
       "id": "reverse-direction",
       "title": "Starting from a target file size instead",
-      "body": "If you already know the upload limit and want the average bitrate that fits under it, work the other way: the [video bitrate calculator](/) takes a target file size in MB or MiB, subtracts the audio bitrate and the spare share for container overhead, and returns the average video bitrate to set. Resolution and frame rate only matter there for the quality hint, not for the size itself. The link runs both ways, so you can move between the two directions whenever your starting point changes."
+      "body": "The video file size calculator works from bitrate to size. If you already know the upload limit and want the average bitrate that fits under it, work the other way: the [video bitrate calculator](/) takes a target file size in MB or MiB, subtracts the audio bitrate and the spare share for container overhead, and returns the average video bitrate to set. Resolution and frame rate only matter there for the quality hint, not for the size itself. The link runs both ways, so you can move between the two directions whenever your starting point changes."
     },
     {
       "id": "faq",
@@ -63,7 +63,7 @@
     {
       "id": "calculate-your-export-size",
       "title": "Calculate your export size",
-      "body": "Enter your bitrate and duration in the calculator at the top of this page and the size in MB and MiB is there in one step, ready to copy. To see how both directions of the sum fit together, and what the result does and does not promise, read the [about page](/about/)."
+      "body": "This video file size calculator never opens your file: enter the bitrate and duration at the top of the page and the estimated size in MB and MiB is there in one step, ready to copy. To see how both directions of the sum fit together, and what the result does and does not promise, read the [about page](/about/)."
     }
   ],
   "faq": [

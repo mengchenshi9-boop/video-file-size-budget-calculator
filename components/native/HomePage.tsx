@@ -4,6 +4,8 @@ import { Closing, Faq, HeroTool, Section, ToolFrame, Points, Cards } from "../La
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { BitrateTool } from "./BitrateTool";
 
+const LAST_UPDATED = "Last updated";
+
 function renderSection(section: NativeRouteProps["content"]["sections"][number], contentFaq: { question: string; answer: string }[] | undefined) {
   const { id } = section;
   const faq = contentFaq;
@@ -24,6 +26,14 @@ function renderSection(section: NativeRouteProps["content"]["sections"][number],
             <thead><tr>{columns.map((c) => <th key={c}>{c}</th>)}</tr></thead>
             <tbody>{rows.map((row) => <tr key={row.cells[0]}>{row.cells.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={columns[0]}>{cell}</th> : <td key={i} data-label={columns[i]}>{cell}</td>)}</tr>)}</tbody>
           </table>
+          {section.table.lastCheckedAt ? (
+            <p className="ss-updated">
+              {LAST_UPDATED}{" "}
+              <time dateTime={section.table.lastCheckedAt}>
+                {new Date(`${section.table.lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          ) : null}
         </div>
       </Section>
     );

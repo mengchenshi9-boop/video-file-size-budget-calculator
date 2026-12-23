@@ -16,7 +16,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
       <SkipLink t={t} />
       <SiteHeader config={config} current={route.path} t={t} />
       <main id="main" className="inner-page contact-page">
-        <Section id="contact" title={content.h1} lead={content.heroText} level={1} band className="contact-hero">
+        <Section id="contact" title={content.h1} lead={content.heroText} level={1} className="contact-hero">
           <div className="contact-grid">
             <ContactForm t={t} />
             {lead ? (

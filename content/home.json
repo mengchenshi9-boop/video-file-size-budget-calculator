@@ -71,7 +71,7 @@
     {
       "id": "example",
       "title": "Worked examples",
-      "body": "Each row is what the calculator returns for those inputs with the default 3% spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
+      "body": "Each row is what the calculator returns for those inputs with the default spare share. Discord is the common case: its free upload limit is usually listed at 25 MB and Nitro at 500 MB, values this site could not confirm on Discord's own pages, so check the app. The 8 MB row follows the limit a [Discord compressor](https://8mb.video/) advertises.",
       "table": {
         "caption": "Upload limit, length and audio in; video bitrate out",
         "columns": [
@@ -96,7 +96,7 @@
               "ev_004"
             ],
             "observedAt": "2026-12-22",
-            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+            "sourceUrl": "/#bitrate-formula"
           },
           {
             "cells": [
@@ -112,7 +112,7 @@
               "ev_006"
             ],
             "observedAt": "2026-12-22",
-            "sourceUrl": "https://8mb.video/"
+            "sourceUrl": "/#bitrate-formula"
           },
           {
             "cells": [
@@ -128,7 +128,7 @@
               "ev_004"
             ],
             "observedAt": "2026-12-22",
-            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+            "sourceUrl": "/#bitrate-formula"
           },
           {
             "cells": [
@@ -144,7 +144,7 @@
               "ev_004"
             ],
             "observedAt": "2026-12-22",
-            "sourceUrl": "https://www.toolstud.io/video/bitrate.php"
+            "sourceUrl": "/#bitrate-formula"
           }
         ],
         "lastCheckedAt": "2026-12-22"
