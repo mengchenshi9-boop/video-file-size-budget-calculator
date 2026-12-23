@@ -1,0 +1,73 @@
+{
+  "title": "About Video File Size Budget Calculator",
+  "description": "What this site's two free in-browser calculators do, how the estimate is computed, and what it does and does not promise before you export a video.",
+  "h1": "About Video File Size Budget Calculator",
+  "heroText": "This site exists so you can fit a video under an upload limit on the first export instead of the third. Two free calculators do the maths in your browser, with no sign-up, and this page explains exactly how they arrive at a number and what they do not promise.",
+  "ctas": [
+    {
+      "label": "Work out a bitrate",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Work out a file size",
+      "href": "/video-file-size-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-two-tools",
+      "title": "The two tools",
+      "body": "The video bitrate calculator on the [home page](/) works backwards from a target file size and duration to an average video bitrate you can type into your export settings. The [video file size calculator](/video-file-size-calculator/) runs the other way: from a bitrate and duration to the size you should expect. Both run entirely in your browser with no sign-up, and no video file is ever uploaded."
+    },
+    {
+      "id": "what-the-result-means",
+      "title": "What the result means",
+      "body": "Both calculators return an average bitrate estimate for the target size and duration you enter. They do not promise the exact size of a finished video file: what an encoder writes depends on the content and its own settings. Treat the result as a planning figure, and check the platform's official limit yourself before you rely on it."
+    },
+    {
+      "id": "units-mb-and-mib",
+      "title": "Units: MB and MiB",
+      "body": "MB means 1,000,000 bytes and MiB means 1,048,576 bytes. Because the difference matters when you are close to a cap, both calculators let you pick the unit, so the figure you enter matches the unit your platform quotes."
+    },
+    {
+      "id": "how-the-budget-is-applied",
+      "title": "How the budget is applied",
+      "body": "When you set a total size cap, the calculators apply it in a fixed order so the numbers are easy to check yourself.",
+      "items": [
+        {
+          "title": "Reserve",
+          "body": "A reserve, which you can change, is taken as a percentage of the total size cap. It leaves headroom for container overhead, so the video alone does not fill the whole cap."
+        },
+        {
+          "title": "Audio",
+          "body": "The audio bitrate is subtracted after the reserve is applied, not before."
+        },
+        {
+          "title": "Video bitrate",
+          "body": "The remaining budget, divided by the duration, gives the recommended video bitrate, which is rounded down so it never points above the limit."
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "Validation",
+      "body": "If a duration is zero or less, or the audio bitrate uses up the whole remaining budget, the calculators show a validation message instead of a result. You will never be handed a negative or meaningless bitrate."
+    },
+    {
+      "id": "what-it-is-for",
+      "title": "What it is for",
+      "body": "The tools are for planning uploads, messaging app limits and storage budgets before you export a video, so you set the bitrate once and skip the export-and-check loop. If a result looks wrong or a platform limit has changed, use the [contact page](/contact/) to tell us."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the calculator upload or compress my video?",
+      "answer": "No. It takes figures, not files. Nothing you type leaves your browser, and no compression happens on this site."
+    },
+    {
+      "question": "Why is my exported file not exactly the size the calculator said?",
+      "answer": "The calculators return an average bitrate estimate. The finished file depends on what your encoder does with the content, which is why the reserve exists and why you should confirm the platform's official limit yourself."
+    }
+  ]
+}

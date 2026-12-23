@@ -13,6 +13,7 @@ import ContactPage from "./ContactPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import CookiesPage from "./CookiesPage";
+import AboutPage from "./AboutPage";
 import FileSizePage from "./FileSizePage";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
@@ -21,5 +22,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/cookies/": CookiesPage,
+  "/about/": AboutPage,
   "/video-file-size-calculator/": FileSizePage,
 };

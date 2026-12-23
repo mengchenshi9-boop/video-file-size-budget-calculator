@@ -80,6 +80,7 @@ const primary = {
   fileSizeNext: "Starting from an upload limit instead?",
   backToToolTitle: "Back to the calculator",
   backToToolBody: "The policy is written for a tool that runs in your browser and stores no file. Type a limit and a length to get your video bitrate.",
+  aboutBackBody: "Both calculators run in your browser, take figures rather than files, and give a planning figure to set before you export. The file size calculator starts from the bitrate your export will use.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -165,6 +165,17 @@
       "navLabel": "File Size Calculator",
       "lastModified": "2026-12-22",
       "canonical": "/video-file-size-calculator/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Video File Size Budget Calculator",
+      "description": "What this site's two free in-browser calculators do, how the estimate is computed, and what it does and does not promise before you export a video.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-23",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "File Size Calculator",
       "href": "/video-file-size-calculator/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "footerGroups": [
@@ -193,6 +208,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     },
