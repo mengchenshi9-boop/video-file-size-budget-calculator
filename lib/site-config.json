@@ -179,10 +179,38 @@
   ],
   "footerGroups": [
     {
-      "title": "Tools",
+      "title": "Product",
       "links": [
-        { "label": "Bitrate Calculator", "href": "/" },
-        { "label": "File Size Calculator", "href": "/video-file-size-calculator/" }
+        {
+          "label": "Video Bitrate Calculator",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
       ]
     }
   ],
@@ -875,12 +903,8 @@
           },
           "expect": [
             {
-              "kind": "equals",
-              "value": "0"
-            },
-            {
               "kind": "contains",
-              "value": "audio"
+              "value": "Audio alone fills the 8 MB limit over 10 minutes 0 seconds"
             }
           ],
           "expectedState": "error"
@@ -1122,45 +1146,10 @@
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Video Bitrate Calculator",
-          "href": "/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
   "footerNote": "Video File Size Budget Calculator is an independent site, not affiliated with Discord or any other platform it names. Its results are estimates to encode at, not a guarantee of final file size.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-77PB18MMTS"
-  }
+  },
+  "googleSiteVerification": "j8t5ABS_l9K9x-pMo-Ov2EqVO4ubo5kzqg44fu2TrPU"
 }
