@@ -161,10 +161,8 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 
 /* Inner pages: the tool's vocabulary (stacked budget bars) carries the reading page. */
 .inner-page { padding: var(--ss-sec, 48px) 0 72px; }
-/* One head for every inner page: the tool's red field, as the home page opens. The head is one red band; the copy below it stays on the page ground. */
-.inner-page > .ss-section:first-child { position: relative; z-index: 0; isolation: isolate; }
-.inner-page > .ss-section:first-child > .ss-container { background: var(--field); color: var(--field-text); border-radius: var(--ss-radius, 14px); padding: var(--space-l-xl); }
-.inner-page > .ss-section:first-child > .ss-container > .ss-head { max-inline-size: none; }
+/* One head for every inner page: the tool's red field, as the home page opens. Only the title block is painted red; the copy, index and form below it stay on the page ground with the page ink. */
+.inner-page > .ss-section:first-child > .ss-container > .ss-head { background: var(--field); color: var(--field-text); border-radius: var(--ss-radius, 14px); padding: var(--space-l-xl); max-inline-size: none; }
 .inner-page > .ss-section:first-child > .ss-container > .ss-head :where(h1, .ss-lead, a) { color: var(--field-text); }
 .inner-page > .ss-section:first-child > .ss-container > .ss-head a:hover { text-decoration-thickness: 2px; }
 .ss-updated { margin: 16px 0 0; font-size: 14px; color: var(--text-muted); }
