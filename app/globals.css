@@ -163,10 +163,13 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 .inner-page { padding: var(--ss-sec, 48px) 0 72px; }
 /* One head for every inner page: the tool's full-bleed red field band, the way the home and calculator pages open. The copy, index and form below the title sit on it or on their own ground. */
 .inner-page > .ss-section:first-child { background: var(--field); color: var(--field-text); }
-.inner-page > .ss-section:first-child :where(h1, .ss-lead, p, li, a) { color: var(--field-text); }
+.inner-page > .ss-section:first-child :where(h1, .ss-lead, p, li, a):not(:where(.document-index, .contact-form, .contact-reasons, .contact-status, .document-index *, .contact-form *, .contact-reasons *, .contact-status *)) { color: var(--field-text); }
 .inner-page > .ss-section:first-child a:hover { text-decoration-thickness: 2px; }
 .inner-page > .ss-section:first-child .ss-band { background: var(--surface-alt); color: var(--text); }
 .inner-page > .ss-section:first-child .ss-band :where(h2, p, li) { color: var(--text); }
+/* Boxes with their own light ground inside the red first section keep the page's ink. */
+.inner-page > .ss-section:first-child .contact-form,
+.inner-page > .ss-section:first-child .contact-reasons { color: var(--text); }
 .ss-updated { margin: 16px 0 0; font-size: 14px; color: var(--text-muted); }
 /* The document page stays on the kit's lines like every page; only the index
    is called back onto the reading column instead of the feature width. */
