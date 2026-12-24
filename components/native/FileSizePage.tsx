@@ -23,7 +23,7 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
     <div className="site-page">
       <SkipLink t={t} />
       <SiteHeader config={config} current={route.path} t={t} />
-      <main id="main">
+      <main id="main" className="inner-page">
         <HeroTool id="calculator" title={content.h1} intro={[content.heroText, about?.body].filter(Boolean).join("\n\n")}>
           <ToolFrame id="tool" label={t.fileSizeToolLabel}>
             <FileSizeTool t={t} language={config.language || "en"} />
