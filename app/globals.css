@@ -161,22 +161,26 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 
 /* Inner pages: the tool's vocabulary (stacked budget bars) carries the reading page. */
 .inner-page { padding: var(--ss-sec, 48px) 0 72px; }
-/* One head for every inner page: the tool's red field, as the home page opens. Only the title block is painted red; the copy, index and form below it stay on the page ground with the page ink. */
-.inner-page > .ss-section:first-child > .ss-container > .ss-head { background: var(--field); color: var(--field-text); border-radius: var(--ss-radius, 14px); padding: var(--space-l-xl); max-inline-size: none; }
-.inner-page > .ss-section:first-child > .ss-container > .ss-head :where(h1, .ss-lead, a) { color: var(--field-text); }
-.inner-page > .ss-section:first-child > .ss-container > .ss-head a:hover { text-decoration-thickness: 2px; }
+/* One head for every inner page: the tool's full-bleed red field band, the way the home and calculator pages open. The copy, index and form below the title sit on it or on their own ground. */
+.inner-page > .ss-section:first-child { background: var(--field); color: var(--field-text); }
+.inner-page > .ss-section:first-child :where(h1, .ss-lead, p, li, a) { color: var(--field-text); }
+.inner-page > .ss-section:first-child a:hover { text-decoration-thickness: 2px; }
+.inner-page > .ss-section:first-child .ss-band { background: var(--surface-alt); color: var(--text); }
+.inner-page > .ss-section:first-child .ss-band :where(h2, p, li) { color: var(--text); }
 .ss-updated { margin: 16px 0 0; font-size: 14px; color: var(--text-muted); }
-.document-page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+/* The document page stays on the kit's lines like every page; only the index
+   is called back onto the reading column instead of the feature width. */
+.document-page { align-content: start; }
+.document-page > .document-index { grid-column: content; margin-block: 0 40px; max-inline-size: 68ch; }
 .document-summary { margin: 0 0 40px; font-size: 1.125rem; max-width: 68ch; }
 .document-list { margin: 0; padding-left: 1.2em; }
 .document-list li { margin: 0 0 10px; }
 .document-list a { text-decoration: underline; }
-.document-index { position: sticky; top: 88px; padding: 20px 22px; border-radius: var(--ss-radius, 14px); background: var(--band, #eef2f6); }
+.document-index { position: static; padding: 20px 22px; border-radius: var(--ss-radius, 14px); background: var(--band, #eef2f6); color: var(--text); }
 .document-index p { margin: 0 0 10px; font-weight: 700; }
 .document-index ol { margin: 0; padding-left: 1.3em; line-height: 1.9; }
 .document-index a { text-decoration: underline; }
 .document-cookies th, .document-cookies td { vertical-align: top; }
-.document-page .ss-faq { grid-column: 1 / -1; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .contact-hero { grid-column: 1 / -1; margin-bottom: 8px; }
 .contact-hero .ss-section p { max-width: 60ch; }
