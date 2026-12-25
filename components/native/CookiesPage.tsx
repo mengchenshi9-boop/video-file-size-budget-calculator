@@ -1,8 +1,33 @@
+import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Faq, Section } from "../Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { md, sectionBody } from "../site/Prose";
+
+/** Small fact tables that sit beside the two prose sections, so no half of the screen is empty. */
+const ASIDES: Record<string, ReactNode> = {
+  "what-the-calculator-stores": (
+    <table className="site-table">
+      <caption>What the calculator keeps</caption>
+      <tbody>
+        <tr><th scope="row">Numbers you type</th><td>Used in your browser, then gone</td></tr>
+        <tr><th scope="row">Video files</th><td>Never uploaded</td></tr>
+        <tr><th scope="row">Cookies set by the calculator</th><td>0</td></tr>
+      </tbody>
+    </table>
+  ),
+  "your-choices": (
+    <table className="site-table">
+      <caption>What each choice changes</caption>
+      <tbody>
+        <tr><th scope="row">Block analytics</th><td>You leave the recordings; the calculator is unchanged</td></tr>
+        <tr><th scope="row">Block all cookies</th><td>Everything on the site still works</td></tr>
+        <tr><th scope="row">Delete cookies</th><td>Nothing to delete from the calculator itself</td></tr>
+      </tbody>
+    </table>
+  ),
+};
 
 /** Cookie policy: the table of what is set comes first; the policy follows it. */
 export default function CookiesPage({ route, content, config }: NativeRouteProps) {
@@ -35,8 +60,9 @@ export default function CookiesPage({ route, content, config }: NativeRouteProps
         ) : null}
         {rest.map((section) => {
           const { body, items } = sectionBody(section);
+          const aside = ASIDES[section.id];
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section key={section.id} id={section.id} title={section.title} aside={aside}>
               {body}
               {items.length ? <ul className="document-list">{items.map((item, i) => <li key={i}><strong>{item.title}</strong> {item.body}</li>)}</ul> : null}
             </Section>

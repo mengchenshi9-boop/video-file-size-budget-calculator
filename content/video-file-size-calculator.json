@@ -2,7 +2,7 @@
   "title": "Video File Size Calculator: Bitrate × Duration to MB/MiB",
   "description": "Enter a bitrate and duration to see how big your video export will be, in MB and MiB, with audio and container overhead counted in.",
   "h1": "Video File Size Calculator",
-  "heroText": "Type a video bitrate and a duration and the export size appears below, in MB and MiB, with the audio track and a spare share for container overhead already added. Audio bitrate defaults to 128 kbps and the spare share to 3%, the same options and defaults as the home calculator.",
+  "heroText": "Type a video bitrate and a duration and the export size appears below, in MB and MiB, with the audio track and a spare share for container overhead already added. The audio and spare options carry the same defaults as the home calculator.",
   "ctas": [
     {
       "label": "Work backwards from an upload limit",
@@ -42,7 +42,7 @@
       "items": [
         {
           "title": "Audio track",
-          "body": "The audio bitrate is added to the video bitrate before multiplying, so the sound is never left out of the total. The default, 128 kbps, is a typical rate for [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) stereo sound."
+          "body": "The audio bitrate is added to the video bitrate before multiplying, so the sound is never left out of the total. The default rate is a typical one for [AAC](https://en.wikipedia.org/wiki/Advanced_Audio_Coding) stereo sound."
         },
         {
           "title": "Container overhead",
@@ -77,7 +77,7 @@
     },
     {
       "question": "How do I convert a bitrate to a file size?",
-      "answer": "A bitrate is a size per second, so converting one to a file size is a multiplication by the duration. An 8 Mbps export runs to 609.6 MB over 10 minutes before the spare share is added, as the worked example above shows. If you need the opposite — an average bitrate from an upload limit — use the [video bitrate calculator](/) on the home page."
+      "answer": "A bitrate is a size per second, so converting one to a file size is a multiplication by the duration — the worked example above does the sum, checked against the calculator engine and a hand calculation. If you need the opposite — an average bitrate from an upload limit — use the [video bitrate calculator](/) on the home page."
     }
   ]
 }
