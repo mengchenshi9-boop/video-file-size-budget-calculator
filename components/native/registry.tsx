@@ -15,6 +15,7 @@ import TermsPage from "./TermsPage";
 import CookiesPage from "./CookiesPage";
 import AboutPage from "./AboutPage";
 import FileSizePage from "./FileSizePage";
+import BitrateFormulaPage from "./BitrateFormulaPage";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
@@ -24,4 +25,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/about/": AboutPage,
   "/video-file-size-calculator/": FileSizePage,
+  "/how-to-calculate-bitrate-from-file-size/": BitrateFormulaPage,
 };

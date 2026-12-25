@@ -1,0 +1,79 @@
+{
+  "title": "How to Calculate Video Bitrate From File Size",
+  "description": "Learn the formula for turning a target file size and duration into a video bitrate, with a worked example you can check against both calculators on this site.",
+  "h1": "How to Calculate Video Bitrate From a File Size",
+  "heroText": "To turn a target file size into a video bitrate, divide the size in bytes by the duration in seconds, convert to kilobits, subtract a reserve for container overhead and the audio track, and what is left is the average video bitrate you can type into your export settings. The full formula is below, with a worked example you can reproduce in the calculator on the home page.",
+  "ctas": [
+    {
+      "label": "Run your own numbers",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-formula",
+      "title": "The formula",
+      "body": "Everything on this site comes from one line of arithmetic:\n\nvideoKbps = fileBytes × 8 ÷ durationSeconds ÷ 1000 − audioKbps\n\nEach step has a reason. A byte is 8 bits, so multiplying by 8 converts the file size into bits. Dividing by the duration in seconds spreads those bits across the video's length, and dividing by 1000 turns bits per second into kilobits per second, the unit export screens use. Subtracting the audio bitrate leaves the share of the budget that the video stream alone may use.\n\nWhen you are working to a hard size cap, subtract the audio first from a slightly reduced budget. Set aside a spare share — this site defaults to 3% — for container overhead: the file wrapper, indexing and muxing data that adds bytes the video and audio streams do not account for. So in practice you compute the total bitrate, multiply it by 0.97, then subtract the audio bitrate. If your container or platform is known to be greedier, raise the reserve in the calculator before you copy the result.",
+      "items": [
+        {
+          "title": "Why a reserve at all",
+          "body": "Without one, a file exported exactly at the calculated bitrate often lands a little above the cap, because the wrapper and the encoder's own bookkeeping take a few percent. The reserve is the margin that makes one export the last export."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is the calculation end to end, using the same inputs and the same 3% default reserve the home calculator uses. Target size: 100 MB. Duration: 60 seconds. Audio bitrate: 128 kbps.\n\n1. Convert the size to bytes: 100 MB is 100,000,000 bytes (MB here means the decimal definition — the next section covers why).\n2. Convert to bits: 100,000,000 × 8 = 800,000,000 bits.\n3. Spread across the duration: 800,000,000 ÷ 60 = 13,333,333 bits per second, or 13,333 kbps total for video and audio together.\n4. Apply the reserve: 13,333 × 0.97 ≈ 12,933 kbps.\n5. Subtract audio: 12,933 − 128 = 12,805 kbps.\n\nSo the video bitrate to enter in your export settings is about 12,800 kbps. Export a 60-second clip at that average bitrate with 128 kbps audio and the file should come in just under 100 MB. You can verify every step in the [file-size-to-bitrate calculator](/) — type the same three numbers and it returns the same figure, including the quality hint that tells you whether 12,805 kbps is comfortable for your resolution.",
+      "items": [
+        {
+          "title": "Checking against the reverse calculator",
+          "body": "Run the result the other way in the [bitrate-to-file-size calculator](/video-file-size-calculator/): enter 12,805 kbps video, 128 kbps audio, 60 seconds and the same 3% overhead allowance, and it reports a file size at or just under 100 MB. When both calculators agree, the arithmetic is closed."
+        }
+      ]
+    },
+    {
+      "id": "mb-versus-mib",
+      "title": "MB versus MiB: the unit that quietly changes the answer",
+      "body": "Not every megabyte is the same size. MB (megabyte) is the decimal definition: 1,000,000 bytes. MiB (mebibyte) is the binary definition: 1,048,576 bytes — 1024 × 1024. Platforms that quote an upload limit in \"MB\" usually mean the decimal one, but some tools and file managers report sizes in MiB while labelling them MB, and the gap is nearly 5%.\n\nThat 5% flows straight into the bitrate. Repeat the worked example with 100 MiB instead of 100 MB: 104,857,600 bytes × 8 ÷ 60 ÷ 1000 ≈ 13,981 kbps total, × 0.97 ≈ 13,562, minus 128 audio ≈ 13,434 kbps. That is over 600 kbps more video than the MB version — headroom you either gain for free or, if you picked the wrong unit, overshoot by.\n\nThe rule: use MB = 1,000,000 bytes when the cap comes from a platform's stated upload limit, and MiB = 1,048,576 bytes when the figure came from a tool that measures in binary units. Both calculators on this site let you pick the unit, so the definition you choose is the definition the maths uses."
+    },
+    {
+      "id": "average-not-exact",
+      "title": "The result is an average, not a promise",
+      "body": "The number the formula produces is an average bitrate: total bits divided by total seconds. Exporters treat a target bitrate as a budget to spend across the clip, not a ceiling every second must obey. A static talking-head scene spends less; a fast-moving, detail-heavy scene spends more. Codec and encoder behaviour — how aggressively the encoder hits the target, whether the export is one-pass or two-pass — shifts the final size around the figure you calculated.\n\nThis is exactly why the reserve step exists. The formula gets you to the right neighbourhood in one pass; the reserve absorbs the encoder's scatter so the file lands under the cap rather than grazing it. If an export still comes out large, the fix is a slightly bigger reserve or a slightly lower video bitrate, not a different formula."
+    },
+    {
+      "id": "why-files-exceed-the-limit",
+      "title": "Why files sometimes still exceed the limit",
+      "body": "When a file exported at the calculated bitrate comes out over the cap, one of four things is usually responsible. Each has a distinct fix.\n\n- The audio share was wrong. The formula subtracts your audio bitrate from the budget, so an export at a higher audio setting than you assumed (say 256 kbps when you budgeted 128) eats the difference out of the video's allowance and pushes the total up. Check the audio setting in your export screen matches the number you subtracted.\n- The overhead reserve was too small. Some containers and muxers take more than 3%. If the file lands a percent or two over repeatedly, raise the reserve.\n- MB and MiB were mixed up. If the cap was quoted in one definition and the export tool measures in the other, the ~5% gap shows up as a file that is mysteriously over. Re-run the numbers with the other unit selected.\n- Variable bitrate overshot. Encoders in quality-based or peak-limited modes can exceed the average target on demanding scenes. Switch to a mode that honours the average as a hard target, or lower the video bitrate to buy margin.\n\nWorking through that list resolves almost every over-limit export. The calculators handle the arithmetic and the unit choice; the audio and encoder checks happen in your export settings."
+    },
+    {
+      "id": "do-it-yourself",
+      "title": "Do it with your own numbers",
+      "body": "You now have the formula, a checkable example and the failure modes. To apply it: take your platform's size cap in MB, your video's length in seconds and your audio bitrate, run the five steps above, and type the resulting kilobits-per-second figure into your export settings. Or skip the arithmetic — the [home calculator](/) turns cap and duration into a video bitrate directly, and the [reverse calculator](/video-file-size-calculator/) tells you how big a given bitrate will come out, so you can confirm before exporting."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the duration have to be in whole seconds?",
+      "answer": "No — decimals work fine. A 90-second clip and a 91.5-second clip both divide cleanly; just enter the true duration, because every extra second of runtime lowers the bitrate the same file size can afford."
+    },
+    {
+      "question": "Is kilobits per second 1000 bits or 1024 bits?",
+      "answer": "In this formula and in both calculators on this site, a kilobit is 1000 bits, matching how export screens label bitrates. That is why the formula divides by 1000 after converting the file size to bits."
+    },
+    {
+      "question": "What reserve percentage should I use?",
+      "answer": "The default is 3%, which covers typical container overhead. If a file still lands just over the cap after an export, raise the reserve until it fits — the calculators let you change it rather than locking it in."
+    },
+    {
+      "question": "Why is my exported file a different size than the bitrate promised?",
+      "answer": "Because the bitrate is an average. The encoder redistributes bits between easy and demanding scenes, and codec behaviour moves the final total slightly either side of the target. The 3% reserve exists to absorb that variation; the section above lists the other common causes of overshoot."
+    },
+    {
+      "question": "Can I use the same formula to check a file I already have?",
+      "answer": "Yes, run it backwards: multiply the known video bitrate by the duration to get its bit budget, add audio and overhead, and compare against the cap. The [reverse calculator](/video-file-size-calculator/) does that comparison for you."
+    }
+  ]
+}
