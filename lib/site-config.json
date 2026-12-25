@@ -176,6 +176,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-23",
       "canonical": "/about/"
+    },
+    {
+      "path": "/how-to-calculate-bitrate-from-file-size/",
+      "contentKey": "how-to-calculate-bitrate-from-file-size",
+      "role": "guide",
+      "title": "How to Calculate Video Bitrate From File Size",
+      "description": "Learn the formula for turning a target file size and duration into a video bitrate, with a worked example you can check against both calculators on this site.",
+      "index": true,
+      "navLabel": "Bitrate formula",
+      "lastModified": "2026-12-25",
+      "canonical": "/how-to-calculate-bitrate-from-file-size/"
     }
   ],
   "nav": [
@@ -186,6 +197,10 @@
     {
       "label": "File Size Calculator",
       "href": "/video-file-size-calculator/"
+    },
+    {
+      "label": "Bitrate formula",
+      "href": "/how-to-calculate-bitrate-from-file-size/"
     },
     {
       "label": "About",
@@ -212,6 +227,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Bitrate formula",
+          "href": "/how-to-calculate-bitrate-from-file-size/"
         }
       ]
     },

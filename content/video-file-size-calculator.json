@@ -53,7 +53,7 @@
     {
       "id": "reverse-direction",
       "title": "Starting from a target file size instead",
-      "body": "The video file size calculator works from bitrate to size. If you already know the upload limit and want the average bitrate that fits under it, work the other way: the [video bitrate calculator](/) takes a target file size in MB or MiB, subtracts the audio bitrate and the spare share for container overhead, and returns the average video bitrate to set. Resolution and frame rate only matter there for the quality hint, not for the size itself. The link runs both ways, so you can move between the two directions whenever your starting point changes."
+      "body": "The video file size calculator works from bitrate to size. If you already know the upload limit and want the average bitrate that fits under it, work the other way: the [video bitrate calculator](/) takes a target file size in MB or MiB, subtracts the audio bitrate and the spare share for container overhead, and returns the average video bitrate to set. Resolution and frame rate only matter there for the quality hint, not for the size itself. The link runs both ways, so you can move between the two directions whenever your starting point changes. For the arithmetic behind that reverse direction — the formula, a worked example and the traps that push a file over its limit — see [how to calculate video bitrate from a file size](/how-to-calculate-bitrate-from-file-size/)."
     },
     {
       "id": "faq",
