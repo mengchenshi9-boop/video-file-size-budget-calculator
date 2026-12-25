@@ -135,6 +135,8 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 .inner-page > .ss-section:not(:first-child) { padding-block-start: 0; }
 .ss-section + .ss-section,
 .ss-section .ss-section { padding-block-start: 0; }
+/* A banded section starts its own background: it keeps its top padding, or its heading touches the band edge. */
+.ss-section + .ss-section.ss-band { padding-block-start: var(--ss-section); }
 .ss-section.ss-band { background: var(--surface-alt); }
 .ss-faq-item summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .ss-faq-item summary:hover { color: var(--accent); }
