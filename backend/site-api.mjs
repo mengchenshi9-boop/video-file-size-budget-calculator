@@ -21,8 +21,8 @@ export async function handleApi(request, env) {
       // Aggregate only: the identifier fields are never kept.
       const props = body.props && typeof body.props === "object" ? { ...body.props } : {};
       if (env.SHIPSITE_EVENT_VERSION) props.site_version_id = env.SHIPSITE_EVENT_VERSION;
-      // Aggregate events are best effort: with no database bound nothing is kept, and the page is not told so twice.
-      if (!env.DB) return json({ ok: true, stored: false });
+      // Aggregate events are best effort: with no database bound the writer fails loudly rather than pretending to store.
+      if (!env.DB) return json({ ok: false, error: "not_connected", message: "The event store is not connected yet." }, 503);
       await env.DB.prepare(
         "INSERT INTO site_events (name, path, props, created_at) VALUES (?, ?, ?, ?)",
       ).bind(body.name.slice(0, 80), text(body.path, 200) || "/", JSON.stringify(props).slice(0, 4000), new Date().toISOString()).run();
