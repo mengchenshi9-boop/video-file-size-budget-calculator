@@ -21,6 +21,14 @@ export function DocumentPage({ route, content, config, kind }: NativeRouteProps 
       <SiteHeader config={config} current={route.path} t={t} />
       <main id={`main document-${kind}`} className={`inner-page document-page`}>
         <Section id={kind} title={content.h1} lead={content.heroText} level={1}>
+          {route.lastModified ? (
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={route.lastModified}>
+                {new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          ) : null}
           {first ? (
             <Section id={first.id} title={first.title} band className="document-summary">
               {sectionBody(first).body}
