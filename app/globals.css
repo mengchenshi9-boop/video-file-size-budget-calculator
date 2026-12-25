@@ -127,6 +127,12 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--text) 5
 a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 /* Sections */
+/* One vertical rhythm: every section that follows another opens with the
+   previous section's bottom padding alone, so each pair of sections is one
+   token apart; the page's own top padding above the first section is the
+   single exception. */
+.inner-page > .ss-section { margin-block: 0; }
+.inner-page > .ss-section:not(:first-child) { padding-block-start: 0; }
 .ss-section.ss-band { background: var(--surface-alt); }
 .ss-faq-item summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .ss-faq-item summary:hover { color: var(--accent); }
@@ -174,7 +180,8 @@ a.ss-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px
 /* The document page stays on the kit's lines like every page; only the index
    is called back onto the reading column instead of the feature width. */
 .document-page { align-content: start; }
-.document-page > .document-index { grid-column: content; margin-block: 0 40px; max-inline-size: 68ch; }
+.document-page > .document-index { grid-column: content; margin-block: 0; max-inline-size: 68ch; }
+.document-page > .document-index + .ss-section { padding-block-start: var(--ss-section); }
 .document-summary { margin: 0 0 40px; font-size: 1.125rem; max-width: 68ch; }
 .document-list { margin: 0; padding-left: 1.2em; }
 .document-list li { margin: 0 0 10px; }

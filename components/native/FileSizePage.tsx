@@ -61,7 +61,7 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
             {section.id === "worked-example" ? (
               <figure className="ss-figure">
                 <img src="/images/example-cap-bars.png" width={1200} height={420} alt="Bar chart of the worked example's parts in megabytes: video 600.0 MB, audio 9.6 MB, spare share 18.3 MB, total 627.9 MB." loading="lazy" />
-                <figcaption>The 10-minute, 8&nbsp;Mbps export in parts: the video stream carries almost all of the 627.9&nbsp;MB; audio and the 3% spare share add 27.9&nbsp;MB.</figcaption>
+                <figcaption>The export in parts: the video stream carries almost the whole total; audio and the spare share add the remaining 27.9&nbsp;MB.</figcaption>
               </figure>
             ) : null}
           </Section>;

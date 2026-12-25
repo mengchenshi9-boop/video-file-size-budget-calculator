@@ -5,6 +5,8 @@ import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { ContactForm } from "../site/ContactForm";
 import { md, sectionBody } from "../site/Prose";
 
+const LAST_UPDATED = "Last updated";
+
 /** Contact: the form is the page's object, set left with the reason to write beside it. */
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
@@ -27,6 +29,14 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               </div>
             ) : null}
           </div>
+          {route.lastModified ? (
+            <p className="ss-updated">
+              {LAST_UPDATED}{" "}
+              <time dateTime={route.lastModified}>
+                {new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </p>
+          ) : null}
         </Section>
         {rest.map((section) => {
           const { body, items } = sectionBody(section);
