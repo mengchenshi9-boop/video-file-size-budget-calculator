@@ -47,7 +47,7 @@ export async function handleApi(request, env) {
       return json({ ok: false, error: "invalid", message: "Check the email address and the message, then send again." }, 400);
     }
     try {
-      await env.DB.prepare(
+      const result = await env.DB.prepare(
         "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
       ).bind(
         "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join(""),
@@ -55,9 +55,10 @@ export async function handleApi(request, env) {
         JSON.stringify({ name: text(body?.name, 120), email, message }),
         new Date().toISOString(),
       ).run();
-      return json({ ok: true });
+      if (!result?.success || result.meta?.changes !== 1) throw new Error("Contact insert not confirmed");
+      return json({ ok: true, stored: true });
     } catch {
-      return json({ ok: false, error: "not_stored", message: "The message was not stored. Try again in a moment." }, 500);
+      return json({ ok: false, stored: false, error: "not_stored", message: "The message was not stored. Try again in a moment." }, 500);
     }
   }
   return json({ ok: false, error: "not_found", message: "There is nothing at this address." }, 404);

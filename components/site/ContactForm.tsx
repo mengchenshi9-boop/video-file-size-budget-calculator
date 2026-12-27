@@ -33,7 +33,7 @@ export function ContactForm({ t }: { t: UiStrings }) {
         body: JSON.stringify({ name: data.get("name"), email, message, page: window.location.pathname }),
       });
       const body = await res.json().catch(() => ({ ok: false }));
-      if (res.ok && body.ok) {
+      if (res.ok && body?.ok === true && body.stored === true) {
         setStatus("sent");
         form.reset();
       } else {
