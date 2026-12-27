@@ -2,7 +2,7 @@
   "title": "How to Calculate Video Bitrate From File Size",
   "description": "Learn the formula for turning a target file size and duration into a video bitrate, with a worked example you can check against both calculators on this site.",
   "h1": "How to Calculate Video Bitrate From a File Size",
-  "heroText": "To turn a target file size into a video bitrate, divide the size in bytes by the duration in seconds, convert to kilobits, subtract a reserve for container overhead and the audio track, and what is left is the average video bitrate you can type into your export settings. The full formula is below, with a worked example you can reproduce in the calculator on the home page.",
+  "heroText": "Set aside a percentage of the full file size limit, then split the remaining bitrate between audio and video. Round the video bitrate down only at the end.",
   "ctas": [
     {
       "label": "Run your own numbers",
@@ -14,22 +14,22 @@
     {
       "id": "the-formula",
       "title": "The formula",
-      "body": "Everything on this site comes from one line of arithmetic:\n\nvideoKbps = fileBytes × 8 ÷ durationSeconds ÷ 1000 − audioKbps\n\nEach step has a reason. A byte is 8 bits, so multiplying by 8 converts the file size into bits. Dividing by the duration in seconds spreads those bits across the video's length, and dividing by 1000 turns bits per second into kilobits per second, the unit export screens use. Subtracting the audio bitrate leaves the share of the budget that the video stream alone may use.\n\nWhen you are working to a hard size cap, subtract the audio first from a slightly reduced budget. Set aside a spare share — this site defaults to 3% — for container overhead: the file wrapper, indexing and muxing data that adds bytes the video and audio streams do not account for. So in practice you compute the total bitrate, multiply it by 0.97, then subtract the audio bitrate. If your container or platform is known to be greedier, raise the reserve in the calculator before you copy the result.",
+      "body": "Recommended average video bitrate in kbps = floor(capBytes × 8 × (1 − reservePct / 100) ÷ durationSeconds ÷ 1000 − totalAudioKbps)\n\nStart with the full size limit in bytes. Multiply by 8 to get bits and keep the fraction left after setting aside the reserve. For 3%, keep 0.97. Divide by the duration in seconds and by 1,000 to get the combined kbps budget. Subtract the bitrate of all audio tracks, then round down to a whole kbps. Use a positive duration. If audio uses the entire budget, reduce the audio bitrate or increase the limit.",
       "items": [
         {
           "title": "Why a reserve at all",
-          "body": "Without one, a file exported exactly at the calculated bitrate often lands a little above the cap, because the wrapper and the encoder's own bookkeeping take a few percent. The reserve is the margin that makes one export the last export."
+          "body": "The container and its index add bytes. Leaving room for them reduces the risk of exceeding the limit, but the final size still depends on the encoder."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Here is the calculation end to end, using the same inputs and the same 3% default reserve the home calculator uses. Target size: 100 MB. Duration: 60 seconds. Audio bitrate: 128 kbps.\n\n1. Convert the size to bytes: 100 MB is 100,000,000 bytes (MB here means the decimal definition — the next section covers why).\n2. Convert to bits: 100,000,000 × 8 = 800,000,000 bits.\n3. Spread across the duration: 800,000,000 ÷ 60 = 13,333,333 bits per second, or 13,333 kbps total for video and audio together.\n4. Apply the reserve: 13,333 × 0.97 ≈ 12,933 kbps.\n5. Subtract audio: 12,933 − 128 = 12,805 kbps.\n\nSo the video bitrate to enter in your export settings is about 12,800 kbps. Export a 60-second clip at that average bitrate with 128 kbps audio and the file should come in just under 100 MB. You can verify every step in the [file-size-to-bitrate calculator](/) — type the same three numbers and it returns the same figure, including the quality hint that tells you whether 12,805 kbps is comfortable for your resolution.",
+      "body": "For a 100 MB limit, a 60-second clip, 128 kbps audio and a 3% reserve:\n\n1. Start with 100,000,000 bytes. Keep 97% for video and audio: 97,000,000 bytes.\n2. Convert to a combined bitrate: 97,000,000 × 8 ÷ 60 ÷ 1,000 = 12,933.333… kbps.\n3. Subtract audio: 12,933.333… − 128 = 12,805.333… kbps. Round down to 12,805 kbps for video.\n\nIn the [file-size-to-bitrate calculator](/), select MB, enter 100, set the duration to 1 minute, audio to 128 kbps and reserve to 3%. Compare the video recommendation with 12,805 kbps.",
       "items": [
         {
           "title": "Checking against the reverse calculator",
-          "body": "Run the result the other way in the [bitrate-to-file-size calculator](/video-file-size-calculator/): enter 12,805 kbps video, 128 kbps audio, 60 seconds and the same 3% overhead allowance, and it reports a file size at or just under 100 MB. When both calculators agree, the arithmetic is closed."
+          "body": "In the [bitrate-to-file-size calculator](/video-file-size-calculator/), use 12,805 kbps video, 128 kbps audio and 60 seconds. Before container overhead, the streams use (12,805 + 128) × 1,000 × 60 ÷ 8 = 96,997,500 bytes, or about 97 MB."
         }
       ]
     },
