@@ -70,6 +70,7 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
         {questions ? [questions].map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             <Faq items={(content.faq ?? []).map((f) => ({ question: f.question, answer: f.answer }))} />
+            <p className="ss-updated">Last updated <time dateTime="2026-12-25">25 December 2026</time></p>
           </Section>
         )) : null}
         <Closing id={closing.id} title={closing.title} line={closing.body} action={closingAction} />
