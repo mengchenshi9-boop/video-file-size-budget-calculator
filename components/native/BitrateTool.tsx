@@ -64,27 +64,28 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
 
   const limitNumber = parse(limitText);
   const hN = parse(h), mN = parse(m), sN = parse(s), audioN = parse(audio);
-  const part = (v: number | null) => (v === null ? 0 : v);
-  const seconds = part(hN) * 3600 + part(mN) * 60 + part(sN);
+  const seconds = (hN ?? 0) * 3600 + (mN ?? 0) * 60 + (sN ?? 0);
+  const validDuration = Number.isFinite(seconds) && seconds > 0 &&
+    [hN, mN, sN].every((v) => v === null || v >= 0);
   const custom = PRESETS[presetIndex].id === "custom";
   const limitKbits = custom
     ? (limitNumber === null ? 0 : limitNumber * (miB ? 1024 * 1024 : 1_000_000) * 8 / 1000)
     : PRESETS[presetIndex].kbits;
 
   const result = useMemo(() => {
-    if (limitKbits > 0 && seconds !== null && seconds > 0 && audioN !== null && audioN >= 0) {
+    if (limitKbits > 0 && validDuration && audioN !== null && audioN >= 0) {
       return computeBudget({ limitKbits, seconds, audioKbps: audioN, spare, unitIsMiB: miB });
     }
     return null;
-  }, [limitKbits, seconds, audioN, spare, miB]);
+  }, [limitKbits, validDuration, seconds, audioN, spare, miB]);
 
-  const state: "idle" | "result" | "error" = !result ? "idle" : result.error ? "error" : "result";
+  const state: "idle" | "result" | "error" = !result || result.error ? "error" : "result";
   // No stale result: an invalid or empty input shows no number (owner: duration <= 0 → validation state).
   const shown = result && !result.error ? result : null;
 
   const kbpsText = shown ? formatNumber(shown.videoKbps, language) : "";
   const sizeText = shown ? (shown.unitIsMiB ? `${formatNumber(shown.bytes / 1048576, language, { maximumFractionDigits: 0 })} MiB` : `${formatNumber(shown.bytes / 1e6, language, { maximumFractionDigits: 1 })} MB`) : "";
-  const durationText = seconds !== null && seconds > 0 ? formatDuration(seconds, t) : "";
+  const durationText = validDuration ? formatDuration(seconds, t) : "";
 
   function quality(): ReactNode {
     if (!shown) return null;
@@ -142,7 +143,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
   return (
     <div className="bb" data-capability="bitrate-budget-spec" data-operation="formula" data-state={state} data-tool="bitrate-budget">
       <div className="bb-grid">
-        <div className="bb-inputs">
+        <div className="bb-inputs" onChangeCapture={() => setCopied("")}>
           <div className="bb-field">
             <label htmlFor={id("preset")}>{t.limitLabel}</label>
             <select id={id("preset")} data-tool-input="preset" value={presetId} onChange={(e) => choosePreset(e.target.value)}>
@@ -155,7 +156,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
               <div className="bb-field">
                 <label htmlFor={id("limit")}>{t.limitValueLabel}</label>
                 <input id={id("limit")} data-tool-input="limit-value" type="text" inputMode="decimal" value={limitText} aria-invalid={custom && !(limitKbits > 0)} onChange={(e) => { setLimitText(e.target.value); setPresetId("custom"); }} />
-                {custom && !(limitKbits > 0) ? <p className="bb-error">{limitNumber === null || Number.isNaN(limitNumber) ? t.invalidField : t.invalidLimit}</p> : null}
+                {custom && !(limitKbits > 0) ? <p className="bb-error" role="alert" data-tool-error>{limitNumber === null || Number.isNaN(limitNumber) ? t.invalidField : t.invalidLimit}</p> : null}
               </div>
               <div className="bb-field">
                 <label htmlFor={id("unit")}>{t.limitUnitLabel}</label>
@@ -173,7 +174,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
               <div><label htmlFor={id("m")}>{t.minutesLabel}</label><input id={id("m")} data-tool-input="duration-m" type="text" inputMode="numeric" value={m} onChange={(e) => setM(e.target.value)} /></div>
               <div><label htmlFor={id("s")}>{t.secondsLabel}</label><input id={id("s")} data-tool-input="duration-s" type="text" inputMode="numeric" value={s} onChange={(e) => setS(e.target.value)} /></div>
             </div>
-            {seconds === null || seconds <= 0 ? <p className="bb-error">{t.invalidDuration}</p> : null}
+            {!validDuration ? <p className="bb-error" role="alert" data-tool-error>{t.invalidDuration}</p> : null}
           </fieldset>
           <details className="bb-more" data-tool-options>
             <summary>{t.moreOptions}</summary>
@@ -181,7 +182,7 @@ export function BitrateTool({ t, language, presets, platformNote }: { t: UiStrin
               <div className="bb-field">
                 <label htmlFor={id("audio")}>{t.audioLabel} <span className="bb-unit">kbps</span></label>
                 <input id={id("audio")} data-tool-input="audio-kbps" type="text" inputMode="decimal" value={audio} onChange={(e) => setAudio(e.target.value)} />
-                {audioN === null || audioN < 0 ? <p className="bb-error">{t.invalidAudio}</p> : null}
+                {audioN === null || !(audioN >= 0) ? <p className="bb-error" role="alert" data-tool-error>{t.invalidAudio}</p> : null}
               </div>
               <div className="bb-field">
                 <label htmlFor={id("spare")}>{t.spareLabel}</label>

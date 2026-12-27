@@ -36,11 +36,12 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
 
   const mbpsN = parse(mbps);
   const hN = parse(h), mN = parse(m), sN = parse(s), audioN = parse(audio);
-  const part = (v: number | null) => (v === null ? 0 : v);
-  const seconds = part(hN) * 3600 + part(mN) * 60 + part(sN);
+  const seconds = (hN ?? 0) * 3600 + (mN ?? 0) * 60 + (sN ?? 0);
+  const validDuration = Number.isFinite(seconds) && seconds > 0 &&
+    [hN, mN, sN].every((v) => v === null || v >= 0);
   const videoKbps = mbpsN === null || Number.isNaN(mbpsN) ? 0 : mbpsN * 1000;
   const audioKbps = audioN === null || Number.isNaN(audioN) || audioN < 0 ? -1 : audioN;
-  const valid = videoKbps > 0 && seconds > 0 && audioKbps >= 0;
+  const valid = videoKbps > 0 && validDuration && audioKbps >= 0;
   const result = valid ? computeFileSize({ videoKbps, seconds, audioKbps, spare }) : null;
 
   useEffect(() => {
@@ -82,13 +83,13 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
 
   const id = (n: string) => `${base}-${n}`;
   return (
-    <div className="bb" data-capability="file-size-spec" data-operation="formula" data-state={result ? "result" : mbpsN !== null && !(videoKbps > 0) ? "error" : "idle"} data-tool="file-size">
+    <div className="bb" data-capability="file-size-spec" data-operation="formula" data-state={result ? "result" : "error"} data-tool="file-size">
       <div className="bb-grid">
-        <div className="bb-inputs">
+        <div className="bb-inputs" onChangeCapture={() => setCopied("")}>
           <div className="bb-field">
             <label htmlFor={id("mbps")}>{t.videoBitrateLabel} <span className="bb-unit">{t.mbps}</span></label>
             <input id={id("mbps")} data-tool-input="video-bitrate" type="text" inputMode="decimal" value={mbps} aria-invalid={!(videoKbps > 0)} onChange={(e) => setMbps(e.target.value)} />
-            {mbps.trim() !== "" && !(videoKbps > 0) ? <p className="bb-error" role="alert" data-tool-error>{mbpsN === null || Number.isNaN(mbpsN) ? t.invalidField : t.invalidBitrate}</p> : null}
+            {!(videoKbps > 0) ? <p className="bb-error" role="alert" data-tool-error>{mbpsN === null || Number.isNaN(mbpsN) ? t.invalidField : t.invalidBitrate}</p> : null}
           </div>
           <fieldset className="bb-field bb-duration">
             <legend>{t.durationLabel}</legend>
@@ -97,7 +98,7 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
               <div><label htmlFor={id("m")}>{t.minutesLabel}</label><input id={id("m")} data-tool-input="duration-m" type="text" inputMode="numeric" value={m} onChange={(e) => setM(e.target.value)} /></div>
               <div><label htmlFor={id("s")}>{t.secondsLabel}</label><input id={id("s")} data-tool-input="duration-s" type="text" inputMode="numeric" value={s} onChange={(e) => setS(e.target.value)} /></div>
             </div>
-            {seconds <= 0 ? <p className="bb-error">{t.invalidDuration}</p> : null}
+            {!validDuration ? <p className="bb-error" role="alert" data-tool-error>{t.invalidDuration}</p> : null}
           </fieldset>
           <details className="bb-more" data-tool-options>
             <summary>{t.moreOptions}</summary>
@@ -105,7 +106,7 @@ export function FileSizeTool({ t, language }: { t: UiStrings; language: string }
               <div className="bb-field">
                 <label htmlFor={id("audio")}>{t.audioLabel} <span className="bb-unit">kbps</span></label>
                 <input id={id("audio")} data-tool-input="audio-kbps" type="text" inputMode="decimal" value={audio} onChange={(e) => setAudio(e.target.value)} />
-                {audioKbps < 0 ? <p className="bb-error">{audioN === null || Number.isNaN(audioN) ? t.invalidField : t.invalidAudio}</p> : null}
+                {audioKbps < 0 ? <p className="bb-error" role="alert" data-tool-error>{audioN === null || Number.isNaN(audioN) ? t.invalidField : t.invalidAudio}</p> : null}
               </div>
               <div className="bb-field">
                 <label htmlFor={id("spare")}>{t.spareLabel}</label>
