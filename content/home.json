@@ -1,6 +1,6 @@
 {
-  "title": "Video Bitrate Calculator: Free File Size Budget Calculator",
-  "description": "Free video bitrate calculator. Set an upload size limit and your video's length, and get the video bitrate that keeps the export under the limit.",
+  "title": "Video Bitrate Calculator for Upload Limits (MB or MiB)",
+  "description": "Estimate the average video bitrate in kbps for your upload limit. Enter file size, duration and audio bitrate, and leave room for overhead.",
   "h1": "Video bitrate calculator",
   "heroText": "Enter an upload limit, your video's length and an audio bitrate, and this free video bitrate calculator gives you the average video bitrate to type into your export settings. It is free, needs no sign-up, and the sums run on your device, so nothing is uploaded. Platform limits are common values: confirm yours in the app.",
   "ctas": [
