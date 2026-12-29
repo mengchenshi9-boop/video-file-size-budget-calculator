@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { Closing, Faq, HeroTool, Section, ToolFrame, Points } from "../Layout";
+import { Faq, HeroTool, Section, ToolFrame, Points, inline } from "../Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "../site/SiteChrome";
 import { FileSizeTool } from "./FileSizeTool";
 
@@ -24,15 +24,18 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
       <SkipLink t={t} />
       <SiteHeader config={config} current={route.path} t={t} />
       <main id="main" className="inner-page">
-        <HeroTool id="calculator" title={content.h1} intro={[content.heroText, about?.body].filter(Boolean).join("\n\n")}>
+        <HeroTool id="calculator" title={content.h1}>
+          <p>{inline(content.heroText ?? "")}</p>
           <ToolFrame id="tool" label={t.fileSizeToolLabel}>
             <FileSizeTool t={t} language={config.language || "en"} />
           </ToolFrame>
         </HeroTool>
         {body.map((section) => {
+          const [lead, ...details] = (section.body ?? "").split("\n\n");
           if (section.id === "faq") {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+                {details.map((text) => <p key={text}>{inline(text)}</p>)}
                 <Faq items={(content.faq ?? []).map((f) => ({ question: f.question, answer: f.answer }))} />
               </Section>
             );
@@ -40,7 +43,8 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
           if (section.table) {
             const { rows, columns, caption } = section.table;
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+                {details.map((text) => <p key={text}>{inline(text)}</p>)}
                 <div className="ss-scroll">
                   <table className="site-table" aria-label={caption}>
                     <thead><tr>{columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
@@ -52,12 +56,14 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
           }
           if (section.items?.length) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+                {details.map((text) => <p key={text}>{inline(text)}</p>)}
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               </Section>
             );
           }
-          return <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          return <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+            {details.map((text) => <p key={text}>{inline(text)}</p>)}
             {section.id === "worked-example" ? (
               <figure className="ss-figure">
                 <img src="/images/example-cap-bars.png" width={1200} height={420} alt="Bar chart of the worked example's parts in megabytes: video 600.0 MB, audio 9.6 MB, spare share 18.3 MB, total 627.9 MB." loading="lazy" />
@@ -72,7 +78,9 @@ export default function FileSizePage({ route, content, config }: NativeRouteProp
             <Faq items={(content.faq ?? []).map((f) => ({ question: f.question, answer: f.answer }))} />
           </Section>
         )) : null}
-        <Closing id={closing.id} title={closing.title} line={closing.body} action={closingAction} />
+        <Section id={closing.id} title={closing.title} lead={closing.body}>
+          <p>{closingAction}</p>
+        </Section>
       </main>
       <SiteFooter config={config} t={t} />
     </div>
